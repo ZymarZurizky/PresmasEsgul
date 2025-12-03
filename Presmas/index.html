@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prestasi Mahasiswa</title>
+  <link rel="icon" type="image/png" href="./Logo Esa Unggul.png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Logo lokal: Logo Esa Unggul.png -->
+        <img src="./Logo Esa Unggul.png" alt="Logo Universitas Esa Unggul" class="brand-logo" onerror="this.style.display='none'">
+        <!-- Fallback sederhana (ikon SVG) jika gambar tidak tersedia -->
+
+        <div class="brand-text">
+          <h1 class="site-title">Presma</h1>
+          <p class="site-sub">Universitas Esa Unggul</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#prestasi">Prestasi</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h2>Rayakan prestasi mahasiswa Esa Unggul</h2>
+        <p class="lead">Temukan penghargaan dari mahasiswa Esa Unggul — akademik maupun non-akademik. Cari berdasarkan nama, kompetisi, atau kategori.</p>
+
+
+
+        <div class="controls">
+          <input id="search" type="search" placeholder="Cari nama mahasiswa, kompetisi, atau tahun..." aria-label="Cari prestasi">
+          <select id="filterCategory" aria-label="Filter kategori">
+            <option value="all">Semua Kategori</option>
+            <option value="Akademik">Akademik</option>
+            <option value="Non-Akademik">Non-Akademik</option>
+          </select>
+          <select id="sort" aria-label="Urutkan">
+            <option value="newest">Terbaru</option>
+            <option value="oldest">Terlama</option>
+            <option value="name">Nama (A-Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="prestasi" class="container grid-section">
+      <h3 class="section-title">Daftar Prestasi</h3>
+      <div id="cards" class="cards-grid" aria-live="polite"></div>
+      <div id="empty" class="empty-state" hidden>
+        <p>Tidak ada prestasi yang cocok.</p>
+      </div>
+    </section>
+
+    <section id="tentang" class="container about">
+      <h3>Tentang</h3>
+      <p>Website ini menampilkan ringkasan prestasi mahasiswa Universitas Esa Unggul. Anda dapat menambahkan data prestasi pada file <code>awards.json</code> atau melalui sistem backend jika ingin dikembangkan lebih jauh.</p>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <button id="closeModal" class="modal-close" aria-label="Tutup">×</button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p> <span id="year"></span> Universitas Esa Unggul — Presma</p>
+    </div>
+  </footer>
+  
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

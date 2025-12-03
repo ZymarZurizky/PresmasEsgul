@@ -1,0 +1,35 @@
+[
+  {
+    "id":"a1",
+    "title":"Juara 1 Nasional Olimpiade Matematika",
+    "student":"Andi Saputra",
+    "category":"Akademik",
+    "competition":"Olimpiade Matematika Nasional",
+    "year":2024,
+    "level":"Nasional",
+    "description":"Mendapatkan medali emas dalam babak final ONM 2024.",
+    "image":""
+  },
+  {
+    "id":"a2",
+    "title":"Juara 2 Lomba Debat Bahasa Inggris",
+    "student":"Sari Putri",
+    "category":"Non-Akademik",
+    "competition":"Intercollegiate Debate 2023",
+    "year":2023,
+    "level":"Regional",
+    "description":"Tim Esa Unggul meraih posisi runner-up dalam kompetisi debat antar perguruan tinggi.",
+    "image":""
+  },
+  {
+    "id":"a3",
+    "title":"Pemenang Hackathon Kesehatan Digital",
+    "student":"Tim DevMed",
+    "category":"Non-Akademik",
+    "competition":"HackHealth 2025",
+    "year":2025,
+    "level":"Nasional",
+    "description":"Mengembangkan prototipe aplikasi monitoring pasien berbasis AI.",
+    "image":""
+  }
+]
