@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publikasi - PresmasEsgul</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0065BD",
+                        secondary: "#F47920",
+                        "bg-light": "#F8FAFC",
+                        "bg-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-gray-900 dark:text-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full">
+                <!-- Logo -->
+                <div class="flex flex-col items-center justify-center p-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="text-blue-400 mb-2">
+                        <span class="material-icons-outlined text-5xl">school</span>
+                    </div>
+                    <h1 class="text-center font-bold text-white text-lg">PresmasEsgul</h1>
+                    <p class="text-center text-xs text-gray-400 mt-1">Esa Unggul</p>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="DashboardPrestasi.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <span class="material-icons-outlined">emoji_events</span>
+                        <span>Prestasi</span>
+                    </a>
+                    <a href="DashboardPublikasi.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium">
+                        <span class="material-icons-outlined">book</span>
+                        <span>Publikasi</span>
+                    </a>
+                    <a href="DashboardEvent.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <span class="material-icons-outlined">event</span>
+                        <span>Event</span>
+                    </a>
+                    
+                    <div class="pt-4 mt-4 border-t border-gray-200 dark:border-gray-700">
+                        <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <span class="material-icons-outlined">home</span>
+                            <span>Homepage</span>
+                        </a>
+                        <a href="DashboardProfile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <span class="material-icons-outlined">person</span>
+                            <span>Profil</span>
+                        </a>
+                        <a href="DashboardUserManagement.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <span class="material-icons-outlined">people</span>
+                            <span>User Management</span>
+                        </a>
+                        <a href="DashboardPengaturan.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <span class="material-icons-outlined">settings</span>
+                            <span>Pengaturan</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- User Profile -->
+                <div class="px-4 py-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-sm font-bold text-white" id="avatarSidebar">US</div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-gray-900 dark:text-white truncate" id="userDisplayName">Loading...</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400" id="userRole">-</p>
+                        </div>
+                        <button onclick="logout()" class="material-icons-outlined text-gray-400 hover:text-red-500 transition-colors">
+                            logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleSidebar()" class="lg:hidden material-icons-outlined text-gray-600 dark:text-gray-300">
+                            menu
+                        </button>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Publikasi Mahasiswa</h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Kelola data publikasi ilmiah mahasiswa</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <span class="material-icons-outlined text-gray-600 dark:text-gray-300 dark:hidden">dark_mode</span>
+                            <span class="material-icons-outlined text-gray-300 hidden dark:block">light_mode</span>
+                        </button>
+                        <button onclick="openModal('add')" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-700">
+                            <span class="material-icons-outlined">add</span>
+                            <span>Tambah Publikasi</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Filters -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jenis</label>
+                            <select id="filterJenis" onchange="filterData()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Semua Jenis</option>
+                                <option value="jurnal">Jurnal</option>
+                                <option value="prosiding">Prosiding</option>
+                                <option value="buku">Buku</option>
+                                <option value="artikel">Artikel</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Kategori</label>
+                            <select id="filterKategori" onchange="filterData()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Semua Kategori</option>
+                                <option value="terindeks">Terindeks</option>
+                                <option value="tidak-terindeks">Tidak Terindeks</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                            <select id="filterStatus" onchange="filterData()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Semua Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pencarian</label>
+                            <input type="text" id="searchInput" onkeyup="filterData()" placeholder="Cari publikasi..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Judul</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Penulis</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jenis</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tahun</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                        <span class="material-icons-outlined text-4xl mb-2">hourglass_empty</span>
+                                        <p>Memuat data...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Add/Edit -->
+    <div id="formModal" class="modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b">
+                <h3 class="text-xl font-bold" id="modalTitle">Tambah Publikasi</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            
+            <form id="publikasiForm" class="p-6 space-y-4">
+                <input type="hidden" id="publikasiId">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Judul Publikasi *</label>
+                    <input type="text" id="judul" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jenis *</label>
+                        <select id="jenis" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih Jenis</option>
+                            <option value="jurnal">Jurnal</option>
+                            <option value="prosiding">Prosiding</option>
+                            <option value="buku">Buku</option>
+                            <option value="artikel">Artikel</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tahun Terbit *</label>
+                        <input type="number" id="tahun" required min="1900" max="2100" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Penerbit *</label>
+                    <input type="text" id="penerbit" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kategori</label>
+                        <select id="kategori" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih Kategori</option>
+                            <option value="terindeks">Terindeks</option>
+                            <option value="tidak-terindeks">Tidak Terindeks</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Indeks</label>
+                        <input type="text" id="indeks" placeholder="Scopus, Sinta, dll" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Abstrak</label>
+                    <textarea id="abstrak" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">URL Publikasi</label>
+                    <input type="url" id="url" placeholder="https://example.com/paper.pdf" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">DOI</label>
+                    <input type="text" id="doi" placeholder="10.1234/example" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">
+                        Simpan
+                    </button>
+                    <button type="button" onclick="closeModal()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost/Magang/api';
+        let allData = [];
+        let currentMode = 'add';
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (user.nama) {
+                document.getElementById('sidebarUserName').textContent = user.nama;
+                document.getElementById('sidebarUserRole').textContent = user.role === 'admin' ? 'Administrator' : 'Mahasiswa';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        async function loadData() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/publikasi/index.php`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    allData = data.data;
+                    renderTable(allData);
+                } else {
+                    console.error('Gagal memuat data:', data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                            <span class="material-icons-outlined text-4xl mb-2">search_off</span>
+                            <p>Tidak ada data</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = data.map(item => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">
+                        <div>
+                            <p class="font-medium text-gray-900">${item.judul}</p>
+                            <p class="text-sm text-gray-500">${item.penerbit}</p>
+                            ${item.doi ? `<p class="text-xs text-blue-600 mt-1">DOI: ${item.doi}</p>` : ''}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${item.nama_mahasiswa || '-'}</td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                            item.jenis === 'jurnal' ? 'bg-blue-100 text-blue-800' :
+                            item.jenis === 'prosiding' ? 'bg-green-100 text-green-800' :
+                            item.jenis === 'buku' ? 'bg-purple-100 text-purple-800' :
+                            'bg-gray-100 text-gray-800'
+                        }">
+                            ${item.jenis}
+                        </span>
+                        ${item.kategori ? `<br><span class="inline-flex mt-1 px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800">${item.kategori}</span>` : ''}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${item.tahun_terbit}</td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                            item.status === 'approved' ? 'bg-green-100 text-green-800' :
+                            item.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                        }">
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2">
+                            ${item.url ? `<a href="${item.url}" target="_blank" class="text-green-600 hover:text-green-800" title="Lihat">
+                                <span class="material-icons-outlined text-xl">open_in_new</span>
+                            </a>` : ''}
+                            <button onclick="editData(${item.id})" class="text-blue-600 hover:text-blue-800" title="Edit">
+                                <span class="material-icons-outlined text-xl">edit</span>
+                            </button>
+                            <button onclick="deleteData(${item.id})" class="text-red-600 hover:text-red-800" title="Hapus">
+                                <span class="material-icons-outlined text-xl">delete</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterData() {
+            const jenis = document.getElementById('filterJenis').value;
+            const kategori = document.getElementById('filterKategori').value;
+            const status = document.getElementById('filterStatus').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            let filtered = allData.filter(item => {
+                return (!jenis || item.jenis === jenis) &&
+                       (!kategori || item.kategori === kategori) &&
+                       (!status || item.status === status) &&
+                       (!search || item.judul.toLowerCase().includes(search) || 
+                        item.penerbit.toLowerCase().includes(search));
+            });
+
+            renderTable(filtered);
+        }
+
+        function openModal(mode, id = null) {
+            currentMode = mode;
+            const modal = document.getElementById('formModal');
+            const form = document.getElementById('publikasiForm');
+            const title = document.getElementById('modalTitle');
+            
+            form.reset();
+            
+            if (mode === 'add') {
+                title.textContent = 'Tambah Publikasi';
+                document.getElementById('publikasiId').value = '';
+            } else {
+                title.textContent = 'Edit Publikasi';
+                const item = allData.find(d => d.id === id);
+                if (item) {
+                    document.getElementById('publikasiId').value = item.id;
+                    document.getElementById('judul').value = item.judul;
+                    document.getElementById('jenis').value = item.jenis;
+                    document.getElementById('tahun').value = item.tahun_terbit;
+                    document.getElementById('penerbit').value = item.penerbit;
+                    document.getElementById('kategori').value = item.kategori || '';
+                    document.getElementById('indeks').value = item.indeks || '';
+                    document.getElementById('abstrak').value = item.abstrak || '';
+                    document.getElementById('url').value = item.url || '';
+                    document.getElementById('doi').value = item.doi || '';
+                }
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('formModal').classList.remove('active');
+        }
+
+        function editData(id) {
+            openModal('edit', id);
+        }
+
+        async function deleteData(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus data ini?')) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/publikasi/delete.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ id })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('Data berhasil dihapus');
+                    loadData();
+                } else {
+                    console.error(data.message || 'Gagal menghapus data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        document.getElementById('publikasiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById('publikasiId').value;
+            const formData = {
+                judul: document.getElementById('judul').value,
+                jenis: document.getElementById('jenis').value,
+                tahun_terbit: document.getElementById('tahun').value,
+                penerbit: document.getElementById('penerbit').value,
+                kategori: document.getElementById('kategori').value,
+                indeks: document.getElementById('indeks').value,
+                abstrak: document.getElementById('abstrak').value,
+                url: document.getElementById('url').value,
+                doi: document.getElementById('doi').value
+            };
+
+            if (id) {
+                formData.id = id;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const endpoint = id ? 'update.php' : 'create.php';
+                
+                const response = await fetch(`${API_URL}/publikasi/${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log(`Data berhasil ${id ? 'diupdate' : 'ditambahkan'}`);
+                    closeModal();
+                    loadData();
+                } else {
+                    console.error(data.message || 'Gagal menyimpan data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Load theme on page load
+        function loadTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.nama) {
+                document.getElementById('userDisplayName').textContent = user.nama;
+                document.getElementById('userRole').textContent = user.role === 'admin' ? 'Administrator' : 'Mahasiswa';
+                const initials = user.nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                document.getElementById('avatarSidebar').textContent = initials;
+            }
+        }
+
+        // Close sidebar on outside click (mobile)
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            const target = e.target;
+            
+            if (window.innerWidth < 1024 && !sidebar.contains(target) && !target.closest('button[onclick="toggleSidebar()"]')) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        checkAuth();
+        loadTheme();
+        loadUserInfo();
+        loadData();
+    </script>
+</body>
+</html>

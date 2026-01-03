@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Detail Prestasi Mahasiswa - Universitas Esa Unggul</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0065BD", // Esa Unggul Blue
+                        secondary: "#F47920", // Esa Unggul Orange
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#111827",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F3F4F6",
+                        "muted-light": "#6B7280",
+                        "muted-dark": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        serif: ["Merriweather", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans transition-colors duration-200">
+    <nav
+        class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img alt="Universitas Esa Unggul Logo" class="h-10 w-auto"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAitRzXi1w9lBxmseswCVIRR8pd0WC4HSfgoOn925nFnyBDVGCPV3q6xWLeLq5kyK-09oUkv6AYv6zIzKbq4K-CfxiqcX2yOy-Xlb_dqjnjBP7aIjciKREuLxGoD8aNgbMHns5OUm4NwHSVWHxoozQPou0PBX3sscGfLyQqhJHxHMhQ4l5a4R6wYyWR8yQYVdygNToBlF9lJAUua6mWIU9mAPKUdgpaKvyDkmBQl8-EWMCTTKukmcZDrMqCRfBZp9ppgwee3ofA-nI" />
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a class="border-transparent text-muted-light dark:text-muted-dark hover:border-primary hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+                            href="index.html">Beranda</a>
+                        <a class="border-primary text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+                            href="#">Prestasi</a>
+                        <a class="border-transparent text-muted-light dark:text-muted-dark hover:border-primary hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+                            href="#">Event</a>
+                        <a class="border-transparent text-muted-light dark:text-muted-dark hover:border-primary hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
+                            href="#">Publikasi</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button
+                        class="p-2 rounded-full text-muted-light dark:text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                        <span class="material-icons">search</span>
+                    </button>
+                    <button
+                        class="ml-3 p-2 rounded-full text-muted-light dark:text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"
+                        onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-icons dark:hidden">dark_mode</span>
+                        <span class="material-icons hidden dark:block">light_mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="relative bg-surface-dark h-96">
+        <div class="absolute inset-0">
+            <img alt="Students celebrating achievement" class="w-full h-full object-cover opacity-60"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjBSiJ0h7jzfyvbyUW1FsIHy_mhCFweI5HyOUrZC0q0V5WvHtwdSyo80201iFSzr_SZZ1fOPVUI9z1dtLX5uGY74ebCNW85iqB8HkFrOt3yMhTfrHHUcFtSddNKivZZYj6TiFh3aO25VhdQFCjvvg8lnDVBi2uORx4aVCGBN_ONrA93WIaL0hLF2T8THxdxVAOfwevMMH1NOT5YWL7AuebhMMQwfcyOrDBxrHC3Jd74E2_f0ta0wCaasflvYiBPJxz_xmKfpOiCCY" />
+            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-90"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-end pb-12">
+            <div class="space-y-4">
+                <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-secondary text-white uppercase tracking-wider">
+                    Juara 1 Nasional
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight max-w-3xl">
+                    Mahasiswa Esa Unggul Raih Medali Emas di Pekan Ilmiah Mahasiswa Nasional 2023
+                </h1>
+                <div class="flex items-center space-x-4 text-gray-300 text-sm">
+                    <div class="flex items-center">
+                        <span class="material-icons text-base mr-1">calendar_today</span>
+                        24 Oktober 2023
+                    </div>
+                    <div class="flex items-center">
+                        <span class="material-icons text-base mr-1">folder</span>
+                        Sains &amp; Teknologi
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg p-6 border-t-4 border-primary">
+                    <h3
+                        class="text-lg font-semibold text-text-light dark:text-text-dark mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">
+                        Profil Mahasiswa</h3>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-32 h-32 rounded-full overflow-hidden mb-4 ring-4 ring-primary ring-opacity-20">
+                            <img alt="Sarah Amalia" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiTY-h3cmGEhehvCIVT4iGpZxhC9uGhsvu8CC8xtO5fQkRPm_B6l9EfVzFqwNpkbeDG90vlMOGxQwrAGkkOPYxK31vSToW7v1AKEN6rlbfEL9PZYPME5DVKOtNlc89Q77UyaCfk0FVIM1lV8KOHjwcgxmVbfIfSOObZR8z_KFIZbYGmR_jxkKkpQtEvHWURMmJw5TVAcrbEK1Ca99iaKN89474s5MlPX3h1lcwqF69JMpAs2d70O7xsNYDGU5SljzOgUxNbcapHkU" />
+                        </div>
+                        <h2 class="text-xl font-bold text-text-light dark:text-text-dark">Sarah Amalia</h2>
+                        <p class="text-secondary font-medium">Fakultas Ilmu Komputer</p>
+                        <p class="text-sm text-muted-light dark:text-muted-dark mt-1">Angkatan 2021</p>
+                        <div class="mt-6 w-full">
+                            <div
+                                class="flex items-center justify-between text-sm py-2 border-b border-gray-100 dark:border-gray-700">
+                                <span class="text-muted-light dark:text-muted-dark">Jurusan</span>
+                                <span class="font-medium text-text-light dark:text-text-dark">Teknik Informatika</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm py-2">
+                                <span class="text-muted-light dark:text-muted-dark">Prestasi Lain</span>
+                                <span class="font-medium text-text-light dark:text-text-dark">Finalis Gemastik
+                                    2022</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg p-6 border-l-4 border-secondary">
+                    <h3 class="text-lg font-semibold text-text-light dark:text-text-dark mb-4">Dosen Pendamping</h3>
+                    <div class="flex items-center space-x-4">
+                        <img alt="Dr. Budi Santoso" class="w-16 h-16 rounded-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYUuafJLMcQWC9_xaAQ3qdLMc_7IcQQd7Br36p8hyZgeV0Ml1s6Q0Plcq6grqp9xJvcXGGR50eL6m9Vom5610oE05TK48f-XVVlx7ypsrWrFNopRlS1CDTpN6oqfe8o4-HFZlOqTIL-HrCAR6VyhSrkt5JJmja9BEbz9SVSupdp2Wx8ad4Qr6KLJhb6f_24dG7f7goF7LWxak4FvTjxzLn7i_jhHM9jD3Bma80pLIRkKJYB_AulcZPAQGltssV2gMO39sGWQUe5l0" />
+                        <div>
+                            <h4 class="text-md font-bold text-text-light dark:text-text-dark">Dr. Budi Santoso, M.Kom
+                            </h4>
+                            <p class="text-sm text-muted-light dark:text-muted-dark">Ketua Prodi Informatika</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow p-4">
+                    <h4
+                        class="text-sm font-semibold text-muted-light dark:text-muted-dark uppercase tracking-wide mb-3">
+                        Bagikan Berita Ini</h4>
+                    <div class="flex space-x-2">
+                        <button
+                            class="flex-1 bg-blue-600 text-white py-2 rounded text-sm hover:bg-blue-700 transition">Facebook</button>
+                        <button
+                            class="flex-1 bg-sky-500 text-white py-2 rounded text-sm hover:bg-sky-600 transition">Twitter</button>
+                        <button
+                            class="flex-1 bg-green-500 text-white py-2 rounded text-sm hover:bg-green-600 transition">WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 space-y-8">
+                <section class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-primary bg-opacity-10 p-3 rounded-lg text-primary mr-4">
+                            <span class="material-icons">emoji_events</span>
+                        </span>
+                        <h2 class="text-2xl font-bold text-text-light dark:text-text-dark">Tentang Perlombaan</h2>
+                    </div>
+                    <div
+                        class="prose dark:prose-invert max-w-none text-muted-light dark:text-muted-dark leading-relaxed font-serif">
+                        <p>
+                            Pekan Ilmiah Mahasiswa Nasional (PIMNAS) adalah ajang kompetisi karya kreatif mahasiswa
+                            tingkat nasional yang diadakan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan
+                            Teknologi. Tahun ini, PIMNAS ke-36 diselenggarakan di Universitas Padjadjaran, Bandung, dan
+                            diikuti oleh lebih dari 500 tim dari seluruh universitas di Indonesia.
+                        </p>
+                        <p>
+                            Kategori yang dimenangkan oleh Sarah Amalia adalah <strong>PKM-Karsa Cipta</strong>, di mana
+                            inovasi teknologi yang dikembangkan harus bersifat fungsional dan memberikan solusi nyata
+                            bagi permasalahan masyarakat. Kompetisi ini menuntut tidak hanya keunggulan teknis, tetapi
+                            juga kemampuan presentasi dan validasi pasar.
+                        </p>
+                    </div>
+                </section>
+                <section class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-secondary bg-opacity-10 p-3 rounded-lg text-secondary mr-4">
+                            <span class="material-icons">engineering</span>
+                        </span>
+                        <h2 class="text-2xl font-bold text-text-light dark:text-text-dark">Persiapan Menuju Lomba</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <img alt="Brainstorming session" class="rounded-lg object-cover h-48 w-full shadow-sm"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrEKg1K97_jA79oTKBAr45-bY2GUD42uyqEPsobh11N177CsrbqVuyJCTgzebip0bQQCzAE10LY41bU3rHgZ50-9I3VnVJEDcqCU98EQHQ576vjwIPZII6ZED-iCnuLbsdUroscoG-FIFKBcAoCf2UbIhtzhhMvVOYX1jqAIrXv7Iq52BKSR5cGJyDmgB6-nycRgeQgu2C9rVL5QNaIuEQLCwhtBfOFG5A1v5NB7WP9XGamUMQtKPR6dzSVes8Faeiyr8qIJm74xs" />
+                        <img alt="Coding session" class="rounded-lg object-cover h-48 w-full shadow-sm"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVaeQ5gg0RzlBV2wrOONtJY37N56LXsB96PC4jZeemBNWnwG4wZ9jQ-ryvFVCXo54cG2Mgr3tMwbq9MnbPPDywXc5RHyxDnyBxCNX3Rr3cu5vlvnmUWEERu2lMlQaTs7tqt57irrybMZ0_nj_J18s6WAJ8wt5m3dYDsRONuMq2o3b98EdGmkSkwIjPyVrkvY3MULdh2buoHR4JrUmtwBQTaHRK-tzcZNuW7fwm6K_ZL2zRriX1nCaDactSk0aOF_w5yo-yz-8E1AQ" />
+                    </div>
+                    <div
+                        class="prose dark:prose-invert max-w-none text-muted-light dark:text-muted-dark leading-relaxed font-serif">
+                        <p>
+                            "Persiapan kami dimulai sejak 6 bulan sebelum kompetisi," ujar Sarah. Tim melakukan riset
+                            mendalam mengenai permasalahan sampah plastik di wilayah pesisir Jakarta. Dibimbing oleh Dr.
+                            Budi Santoso, mereka mengembangkan prototipe alat pengolahan limbah berbasis IoT (Internet
+                            of Things).
+                        </p>
+                        <p>
+                            Tantangan terbesar yang dihadapi adalah kalibrasi sensor yang seringkali tidak akurat karena
+                            faktor kelembaban. Tim menghabiskan waktu berminggu-minggu di laboratorium Universitas Esa
+                            Unggul, bahkan sering menginap di kampus untuk memastikan alat bekerja sempurna. Dukungan
+                            fasilitas dari universitas sangat membantu dalam tahap *prototyping* ini.
+                        </p>
+                    </div>
+                </section>
+                <section
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg p-8 border-l-8 border-primary relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-primary opacity-5 z-0">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-6">
+                            <span
+                                class="bg-blue-100 dark:bg-blue-900 p-3 rounded-lg text-primary dark:text-blue-300 mr-4">
+                                <span class="material-icons">format_quote</span>
+                            </span>
+                            <h2 class="text-2xl font-bold text-text-light dark:text-text-dark">Cerita Sang Juara</h2>
+                        </div>
+                        <blockquote
+                            class="text-xl italic text-text-light dark:text-text-dark font-serif leading-relaxed mb-6">
+                            "Rasanya campur aduk. Lelah selama 6 bulan terbayar lunas saat nama Universitas Esa Unggul
+                            dipanggil sebagai pemenang medali emas. Ini bukan hanya tentang kemenangan pribadi, tapi
+                            pembuktian bahwa mahasiswa Esa Unggul mampu bersaing dan unggul di kancah nasional."
+                        </blockquote>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <span class="material-icons text-secondary text-3xl">psychology</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-text-light dark:text-text-dark">Pesan untuk Mahasiswa
+                                    Lain</h4>
+                                <p class="text-muted-light dark:text-muted-dark mt-1">
+                                    "Jangan takut gagal. Ide yang sederhana bisa menjadi luar biasa jika dieksekusi
+                                    dengan ketekunan. Manfaatkan fasilitas kampus dan bimbingan dosen sebaik mungkin."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h3 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Galeri Kegiatan</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <img alt="Team discussion"
+                            class="rounded-lg shadow hover:opacity-90 transition cursor-pointer h-32 w-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbMkpsbncINbjqvoWOXgOHvtWBpjLufp8CbOZfkfOnOumxmBApbW8m2QVGmgpjTwcAXaFY7uTGT6GkuC8B0MDkwqezX8DzWOj6d_IFHTCMEUHxGVhXdnzFoP5GnoTzzeN7BCfXHJC2fQlnQlzyyQapMdIWH90uwIOTbfTdikSKkC1y6Nxp68Wvi84ynVP4RWJNNQGQLFZZzN3QrOzQyL1Z2MCVBP5U7TOMxaPcGru5-bIQ-YSYB_8Iucn5ux3iamkmWCoM5SB_Bes" />
+                        <img alt="Presentation"
+                            class="rounded-lg shadow hover:opacity-90 transition cursor-pointer h-32 w-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk1oYbXvxtWv14KwXDJlBP-rV6zDVrOtS8WQlVNRy0JWUhzs8TBNPxqHA-yXemEKiLeTAjKRDAnaC1xsx6Cqs_heCO1N8M3A__eImBF5IURi_UL8K8_3LGj1DddquWVSKH1xI57a1AbLngsHnHtA4bEJoZ87AAgp0NsNgWnWoDuAVhWfnPVBKI536oJlj5OoQhoMFfbQdjjz3AmW6Mkdnpx9N_2F9-QVRTol-JK4OlVhr-JEkA11GWbUTWA1HcWmJUEURudmxBZxY" />
+                        <img alt="Awarding night"
+                            class="rounded-lg shadow hover:opacity-90 transition cursor-pointer h-32 w-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiGtjWnWYZx8kvYrFpqU34BoA9PS6H2d0tuOCMuiD53Sa6cS8iIrFR3nkAVcg6zESMShznZIbFPJ9kvDr1aWtWlIPBFq9nDDymRlPHgVoolMyshMSyTs7PLX2osk46VnlsNJ-nTzyLtzKGhUEDJ3tCs2n2QPJderBI3i491-SNT0XzqZgJXvD2hJKFvobseiDOv1LWxn1D-UZHQM6xKh601Q8ppMiGydALuWq5yiXetxv250kXLSaDjUU4fz8-__ybAGEUkR8AXz8" />
+                        <div
+                            class="bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center h-32 shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition cursor-pointer text-muted-light dark:text-muted-dark">
+                            <span class="text-sm font-semibold">+5 Foto Lainnya</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <section class="bg-white dark:bg-gray-800 py-12 mt-12 border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-text-light dark:text-text-dark mb-8">Prestasi Mahasiswa Lainnya</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                    class="bg-background-light dark:bg-background-dark rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <img alt="Achievement 1" class="w-full h-48 object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBlvDX97TQqn3jQOyyyixlaPhnKxgH8OFEjyTSEEniRCH7aAnCTXwWOABehBmIVPA48EEDFUQjdo_foKhglFVMmsUrXAMDuniJrsTKjm_e1hWJIiwTtHVPN01y8kxYkV-IC3HxGjuivfGbXZCpUZDaUfRpEXFdQJnKBLVpUNLtapRGs5-1GtRAPDH6wdWfEkScEVA6KdSzYDtT6wqiLmQZTAFtsNHUwBEn2SOQoAfdIwWIaz1_LqO32ejmQr9pZynb8uPxpcwAPCA" />
+                    <div class="p-4">
+                        <span class="text-xs font-semibold text-secondary uppercase">Olahraga</span>
+                        <h3 class="text-lg font-bold text-text-light dark:text-text-dark mt-1 mb-2">Juara 2 Basket Liga
+                            Mahasiswa 2023</h3>
+                        <a class="text-primary hover:text-blue-700 text-sm font-medium inline-flex items-center"
+                            href="#">
+                            Lihat Detail <span class="material-icons text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <img alt="Achievement 2" class="w-full h-48 object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk8ho7nzOqkzYt-WlCAPsLV1-p95TFJaiNR55oTxUA01s2KlJBL_fl2RmacAxyNtBT_p-khY5YrJ4nvRHt2JGtu_yLpg7SO9Wgg5yU6ffh9wScQ_kcJ8Skhio5VQ8REoR8_oK99RDLhq2_lFc5QcmN8NABsQ1WhXJXSdiZFAbPhgEpHGxnt7OyzBXd4vu_b6LAl_2h84qzU4I_oeP_As46dMeRVaMMLPhTJokSDa3CFguxMvyRUxSp_ZxdzpzFFcl9MXx9mGkkkQo" />
+                    <div class="p-4">
+                        <span class="text-xs font-semibold text-secondary uppercase">Akademik</span>
+                        <h3 class="text-lg font-bold text-text-light dark:text-text-dark mt-1 mb-2">Gold Medal
+                            International Science Fair</h3>
+                        <a class="text-primary hover:text-blue-700 text-sm font-medium inline-flex items-center"
+                            href="#">
+                            Lihat Detail <span class="material-icons text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark rounded-lg overflow-hidden shadow hover:shadow-md transition">
+                    <img alt="Achievement 3" class="w-full h-48 object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuABhRcLpVblqu2EgWv_5nman1ewEIT8IESdOLA2By3_iAOwo1AP9O5SuWdDh6PSyprYg1s4tj_t8NEi3aCxm7kND4RVqFM79HdQEsJTJMAT4S39wYOSOF6aw_NTKaTRAmeu_EfIedKRRiHxQ9jsSptuYMvJeVQtAsCPr7W74AO9O2q9ad75JrzqvFP4PHdP1i7W_PlIZ2tvilIBQRgZqTOGoNi64U4EdWsU9ILj4DBmfVbyeQoWq00T0Pu8M0in0dPLVI-4SUnZLkg" />
+                    <div class="p-4">
+                        <span class="text-xs font-semibold text-secondary uppercase">Seni</span>
+                        <h3 class="text-lg font-bold text-text-light dark:text-text-dark mt-1 mb-2">Pemenang Poster
+                            Desain Nasional</h3>
+                        <a class="text-primary hover:text-blue-700 text-sm font-medium inline-flex items-center"
+                            href="#">
+                            Lihat Detail <span class="material-icons text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-surface-dark text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <img alt="Esa Unggul Logo" class="h-12 w-auto mb-4 bg-white p-2 rounded"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuH9ax-FMxOFfmTYr95n4bPVK3yjfJXkkJLx_Z48QJKSzJKFlRiIQ3KZUlm1AJULimKEz6jqJUSp10EaYgBRScXu0PbHDF3JUsat6XMoRluiIFKTvCuKCcvzebyWecaJsnhR_ONfcle4f0TD9pqQYNapTjdUKrmnScLo3zlZTJm6gwlo-SVL9wz0xYCTLRJ-wJuwjtjnFw0cksjUVNjBTgVekqfvATDEguI6eqYLSAFSgeNZ6y9iKp4IBA_Pl2D5vJd0bD9fg06yA" />
+                    <p class="text-gray-400 text-sm max-w-sm">
+                        Universitas Esa Unggul adalah perguruan tinggi swasta terkemuka di Jakarta yang berfokus pada
+                        kewirausahaan, teknologi informasi, dan komunikasi.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a class="text-gray-400 hover:text-white" href="#"><span
+                                class="material-icons">facebook</span></a>
+                        <a class="text-gray-400 hover:text-white" href="#"><span
+                                class="material-icons">smart_display</span></a>
+                        <a class="text-gray-400 hover:text-white" href="#"><span
+                                class="material-icons">camera_alt</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-secondary">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a class="hover:text-white" href="#">Tentang Kami</a></li>
+                        <li><a class="hover:text-white" href="#">Pendaftaran</a></li>
+                        <li><a class="hover:text-white" href="#">Fakultas</a></li>
+                        <li><a class="hover:text-white" href="#">Karir</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-secondary">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <span class="material-icons text-sm mr-2 mt-1">location_on</span>
+                            Jl. Arjuna Utara No.9, Kb. Jeruk, Jakarta Barat 11510
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-sm mr-2">phone</span>
+                            (021) 5674223
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-sm mr-2">email</span>
+                            info@esaunggul.ac.id
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500">© 2023 Universitas Esa Unggul. All rights reserved.</p>
+                <div class="flex items-center mt-4 md:mt-0">
+                    <span class="text-xs text-gray-500 mr-2">Powered by</span>
+                    <span class="text-sm font-semibold text-gray-400">Arizona State University</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Universitas Esa Unggul - Homepage</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#195de6",
+            "background-light": "#f6f6f8",
+            "background-dark": "#111621",
+            "surface-dark": "#292e38",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"],
+            "body": ["Noto Sans", "sans-serif"],
+          },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden">
+  <div class="relative flex min-h-screen w-full flex-col">
+    <header
+      class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-[#111318]/90 backdrop-blur-md">
+      <div class="flex items-center justify-between px-6 py-4 lg:px-10 max-w-[1280px] mx-auto">
+        <div class="flex items-center gap-4">
+          <div class="size-10 text-primary">
+            <svg class="h-full w-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"
+                fill="currentColor"></path>
+              <path clip-rule="evenodd"
+                d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z"
+                fill="currentColor" fill-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight hidden sm:block">Universitas Esa
+            Unggul</h2>
+        </div>
+        <div class="hidden lg:flex items-center gap-9">
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+            href="index.html">Beranda</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+            href="http://localhost/Magang/AboutPage.html">Profile</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+            href="http://localhost/Magang/PrestasiPage.html">Prestasi</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+            href="http://localhost/Magang/EventPage.html">Event</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+            href="http://localhost/Magang/PublikasiPage.html">Publikasi</a>
+        </div>
+        <a href="login.html" id="authButton"
+          class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold leading-normal">
+          <span class="truncate">Login Portal</span>
+        </a>
+      </div>
+    </header>
+    <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
+      <div class="@container">
+        <div
+          class="flex min-h-[560px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-2xl items-start justify-end px-6 pb-12 sm:px-12 sm:pb-16 shadow-2xl relative overflow-hidden"
+          data-alt="Students discussing on a modern university campus with greenery"
+          style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC32Gtga1hJa-Nf4lrC23KBYwYsCI9BeQBTkBwvhxUfgk1la1Szkvv9lNOjYSlNNhvi1X8trF6sAgkG5AJEbzUf2NoKWsbZXiPNc-XHFBmE5bqKl5QeIiIYx3lsM6pAMjBZGJj-A0ilSndplaOH5hLlsTpHuTkooHaPjsgY1BrICS-ArnS6iznsGBLD2-OY-cDvy_2rCXaN5457tHbliqzewMSTJdNzO2inYRc554CuSNVkTkhNboKk8fboyoiG_OVs5rZ5UtOS_BM");'>
+          <div class="flex flex-col gap-3 text-left max-w-2xl animate-fade-in-up">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider w-fit border border-white/10">
+              <span class="material-symbols-outlined text-sm">school</span>
+              Unggul &amp; Terpercaya
+            </span>
+            <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight">
+              Menciptakan Pemimpin Masa Depan
+            </h1>
+            <h2 class="text-slate-200 text-base sm:text-lg font-normal leading-relaxed max-w-xl">
+              Bergabunglah dengan komunitas akademik yang dinamis dan inovatif di Universitas Esa Unggul. Kami fokus
+              pada pengembangan kreativitas dan kewirausahaan.
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button
+              class="flex items-center justify-center rounded-xl h-12 px-6 bg-primary hover:bg-blue-600 text-white text-base font-bold transition-all hover:scale-105 shadow-lg shadow-blue-900/20">
+              Jelajahi Program
+            </button>
+            <button
+              class="flex items-center justify-center rounded-xl h-12 px-6 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 text-base font-bold transition-all">
+              Tur Kampus
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-full border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-[#161b24]">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1e232e] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">menu_book</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Program Studi</p>
+            </div>
+            <p class="text-slate-900 dark:text-white text-3xl font-bold">50+</p>
+          </div>
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1e232e] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">groups</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Mahasiswa Aktif</p>
+            </div>
+            <p class="text-slate-900 dark:text-white text-3xl font-bold">15,000+</p>
+          </div>
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1e232e] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">school</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Alumni Sukses</p>
+            </div>
+            <p class="text-slate-900 dark:text-white text-3xl font-bold">30,000+</p>
+          </div>
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-[#1e232e] transition-colors group">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">trophy</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Penghargaan</p>
+            </div>
+            <p class="text-slate-900 dark:text-white text-3xl font-bold">120+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="py-16 bg-background-light dark:bg-background-dark">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center mb-12">
+          <span
+            class="inline-block px-3 py-1 mb-4 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+            Struktur Pimpinan
+          </span>
+          <h2 class="text-slate-900 dark:text-white text-3xl sm:text-4xl font-black mb-4">
+            Pimpinan Universitas
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-lg">
+            Mengenal para pemimpin visioner yang berdedikasi membawa Universitas Esa Unggul menjadi perguruan tinggi
+            kelas dunia.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="group relative flex flex-col items-center bg-white dark:bg-surface-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-1">
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
+            </div>
+            <div class="relative w-40 h-40 mb-6">
+              <div class="absolute inset-0 rounded-full bg-primary/20 animate-pulse hidden group-hover:block"></div>
+              <img alt="Rektor Universitas Esa Unggul"
+                class="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-surface-dark shadow-lg"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA83_iysAxaq-tpcr6A3viiliXnRMRIunlGOJLX0L6AZWF7yvfegXkBhaiqlt9HbnIR8XaXjw2wE8X5gckmP3QnWSyJiPYUyh9e6UzHQIrHC3FYty0f0UaJ-d78w46zRnxSZ5Sa0sMuWWmkaNoM2Zzv02fSEBNdJiQW_c_b_1TJ68JdxHAIGADdne1nlpN31MdXE0aKDer4Nrn1cnXhUxPeWt4Up39ojFzgWjlHTADzEz71Eg6BQnbGl33uGYjsr6jqr_ceLQLpFIE" />
+              <div
+                class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full border-4 border-white dark:border-surface-dark shadow-sm">
+                <span class="material-symbols-outlined text-sm font-bold block">verified_user</span>
+              </div>
+            </div>
+            <div class="relative text-center">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Dr. Ir. Arief Kusuma, M.B.A.</h3>
+              <p class="text-primary font-bold text-sm uppercase tracking-wide mb-3">Rektor</p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                Memimpin universitas dengan visi inovasi dan kewirausahaan untuk mencetak lulusan unggul.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col items-center bg-white dark:bg-surface-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-1">
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
+            </div>
+            <div class="relative w-40 h-40 mb-6">
+              <img alt="Wakil Rektor"
+                class="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-surface-dark shadow-lg"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARELji6TN_sr9-sOWFzYHpoHKPr27Sya6fU7vhp_ECzfcwqsn8T5ZB2hK7wV7FRkGHac5hc8a5BPjle1UEBtEEQ3nbcQPiPl_dlMpSk3lDDAYYnZN66CV3y-cXIaQWKepyVpslROIPYfcwnseT6mr5ms5Kj52iIlE_jxky9F_rGbdgskWReBrvnbw4QyHDySPBG5YMRgg1_A8_OqayftODP8JJqxtj5onxbK2XuNZQMsTy-5dCSgVSiYgat59zafq0-1CTycKyEqI" />
+            </div>
+            <div class="relative text-center">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Dr. Suryani, S.E., M.Si.</h3>
+              <p class="text-primary font-bold text-sm uppercase tracking-wide mb-3">Wakil Rektor</p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                Bertanggung jawab atas pengembangan akademik dan kemahasiswaan yang berdaya saing global.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group relative flex flex-col items-center bg-white dark:bg-surface-dark p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:-translate-y-1">
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
+            </div>
+            <div class="relative w-40 h-40 mb-6">
+              <img alt="Kaprodi"
+                class="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-surface-dark shadow-lg"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBio2dMV0tvYf3jvCauoxuPLVLYh0n7VbGyvDs1aeOdROoCEtwpudHyMGAQurXI3OWZnUD1prRF2KIxNgnQ5OjfoChHtRWW7leibZB6zimjJDDgfB0qP81Y7WIF86gnrjzicT2Nbbn2nU_vyVcpNQjWadga4gnU-RoRhM_ZveJs-vK59hkRfWSJnpmUmmeTSdHDWVqwMeAnXf15daQuNIad5eo13du_j44bbeC5WPld2PYL8vjS9bmy8BFvInbV6-l3n4GChsFRO9A" />
+            </div>
+            <div class="relative text-center">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Ir. Budi Santoso, M.Kom.</h3>
+              <p class="text-primary font-bold text-sm uppercase tracking-wide mb-3">Kaprodi Teknik Informatika</p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                Fokus pada pengembangan kurikulum berbasis industri dan teknologi masa depan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 px-4 sm:px-6 lg:px-10 max-w-[1280px] mx-auto w-full" id="about">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
+            <span class="w-8 h-[2px] bg-primary"></span>
+            Tentang Universitas
+          </div>
+          <h2 class="text-slate-900 dark:text-white text-3xl sm:text-4xl font-black leading-tight">
+            Pusat Unggulan Kreativitas &amp; Kewirausahaan
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed">
+            Universitas Esa Unggul adalah pelopor pendidikan tinggi swasta di Indonesia yang berfokus pada pengembangan
+            soft skill, kreativitas, dan kewirausahaan. Kami berkomitmen untuk mencetak lulusan yang siap bersaing di
+            kancah global melalui kurikulum adaptif dan fasilitas modern.
+          </p>
+          <button
+            class="flex w-fit items-center justify-center gap-2 rounded-xl h-12 px-6 bg-surface-dark dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity font-bold mt-2">
+            <span>Baca Selengkapnya</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-4 bg-primary/20 rounded-3xl blur-2xl dark:opacity-30"></div>
+          <img alt="Modern university building facade with glass windows and students walking"
+            class="relative w-full rounded-2xl shadow-2xl object-cover h-[400px]"
+            data-alt="Modern university building architecture"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiKmlyuSATsRdxpfC9Pdw7Lij1p-yNdem-C0nOZ_QGgsz36Q_aG0PHCMEor3v0Qig5ssWha6fkLMm6R_8DVJ7A5unTWcXl62fkBjVhgT4SPdcOSDL_J6bVKIsY8vXnOd6BZT1j4Ipeqwuwjgdt6AYewCPXmsKU-aahePdBs2OuzuRxIGct3EIzlOw6QZ62Tx6Rg0LZln7k0TFHjnx8_S6G7DxHGX4Ard3YD83w9prEIp7sBbAztN2ZTwirNMqje4ZkNQnGsF5AlcY" />
+          <div
+            class="absolute -bottom-6 -left-6 bg-surface-dark p-6 rounded-2xl shadow-xl hidden sm:block border border-gray-700">
+            <div class="flex items-center gap-4">
+              <div class="bg-primary rounded-full p-3 text-white">
+                <span class="material-symbols-outlined">verified</span>
+              </div>
+              <div>
+                <p class="text-white font-bold text-lg">Terakreditasi Unggul</p>
+                <p class="text-gray-400 text-sm">BAN-PT Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-white dark:bg-[#161b24]" id="achievements">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col sm:flex-row justify-between items-end gap-6 mb-10">
+          <div>
+            <h2 class="text-slate-900 dark:text-white text-3xl font-black mb-2">Prestasi Mahasiswa</h2>
+            <p class="text-slate-500 dark:text-slate-400">Bukti nyata keunggulan akademik dan non-akademik mahasiswa
+              kami.</p>
+          </div>
+          <a class="text-primary font-bold hover:underline flex items-center gap-1" href="http://localhost/Magang/PrestasiPage.html">
+            Lihat Semua Prestasi <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="group bg-slate-50 dark:bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800">
+            <div class="h-48 overflow-hidden relative">
+              <div
+                class="absolute top-4 left-4 z-10 bg-yellow-500 text-black text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">emoji_events</span> Juara 1
+              </div>
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="Students presenting at a technology conference"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdIKekx4KMXCvlAiu6MdpgIRHx-XMIGOYCPyMwNvNIwi3abepgk792eatnIPqwihvKyIVrr8Vft1AldNcMX1n3p6gAAeVa9ikDkyIiHQkO3wXH7hABjUW1K76mUkmrj9kcencDQBqzVePA90XLmhRr1Jx1AdtLMKeXWJcUy1u9z0PLf-2ym5bOVQPlOUpagivWt-th6L5xq6kLqpjN53RFn_xYKy2i2CZQhLR12Yv7fG6tiHViDC-EXNCavrvjzhRCBPrSMXVZqr8" />
+            </div>
+            <div class="p-6">
+              <p class="text-primary text-sm font-bold mb-2">Teknologi &amp; Inovasi</p>
+              <h3
+                class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-3 group-hover:text-primary transition-colors">
+                Tim Robotik Raih Emas di Kontes Robot Nasional 2023
+              </h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2">
+                Inovasi robot pemadam api karya mahasiswa Fakultas Teknik berhasil mengalahkan 50 tim dari seluruh
+                Indonesia.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group bg-slate-50 dark:bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800">
+            <div class="h-48 overflow-hidden relative">
+              <div
+                class="absolute top-4 left-4 z-10 bg-gray-200 text-black text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">military_tech</span> Medali Perak
+              </div>
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="Students having a discussion in a library"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN6OA4JfwK2mZpZ25f479lU6aLshFLc_kgk2VR959JO9HU6y2oaID1ajMU52cMUBjUth7E9EyopfRw7Nek_29rsgtDSXx45Aeh1YHToZFX7psKQUMWOr23Wv0WSF8-oQAIwDw1QRsxtleH60djPkJ-seKBEHga1hwMMpjflILQHb-gZtoFShlzpqXyEzfTnprQn9z2Qxya8sf1k6PVohFOIFSZHlb6XWPUtyhxu70Xop_J-Nlcgx9uHEvCPJ35-U3C47DgcUwX9vE" />
+            </div>
+            <div class="p-6">
+              <p class="text-primary text-sm font-bold mb-2">Debat Bahasa Inggris</p>
+              <h3
+                class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-3 group-hover:text-primary transition-colors">
+                Runner Up Kompetisi Debat Mahasiswa ASEAN
+              </h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2">
+                Delegasi mahasiswa Hubungan Internasional menunjukkan kemampuan berpikir kritis di kancah internasional.
+              </p>
+            </div>
+          </div>
+          <div
+            class="group bg-slate-50 dark:bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-800">
+            <div class="h-48 overflow-hidden relative">
+              <div
+                class="absolute top-4 left-4 z-10 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">workspace_premium</span> Best Paper
+              </div>
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A group of diverse students sitting together outdoors"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbvV6sfNZEKfBMWSd1DFm134y7W986wG0f7vQzoGzEVuCf1yUYYv8Qaw8G9jx9XPuKVKqtbzZsN4Fbfq53wD6gMbZOmjvvvlR0Sle7kKelyYBbPZbKri5Dgs0yDIwApmjxCIww4h6mT_2skf0wljLEoRk6gEQmcFKhbEYscXVeqktQ1oQjIq9CYN0INuZ46P4xS5GACuk0roR5Gr62K_MhLiHBk_jTrgN_xDsnLfTz3_VjF91kXH9_QsvRqcDjZQEP4Cz_55gCtYI" />
+            </div>
+            <div class="p-6">
+              <p class="text-primary text-sm font-bold mb-2">Penelitian</p>
+              <h3
+                class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-3 group-hover:text-primary transition-colors">
+                Penghargaan Karya Tulis Ilmiah Terbaik Pekan Ilmiah 2023
+              </h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2">
+                Penelitian mengenai energi terbarukan dari limbah organik mendapatkan apresiasi tertinggi dari dewan
+                juri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 w-full" id="events">
+      <div class="flex flex-col lg:flex-row gap-12">
+        <div class="lg:w-1/3 flex flex-col gap-6">
+          <h2 class="text-slate-900 dark:text-white text-3xl font-black">Agenda &amp; Event</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Jangan lewatkan berbagai kegiatan menarik yang akan diselenggarakan di lingkungan kampus, mulai dari seminar
+            nasional, workshop, hingga festival seni.
+          </p>
+          <div class="bg-primary/10 rounded-2xl p-6 border border-primary/20">
+            <div class="flex items-center gap-3 mb-4 text-primary">
+              <span class="material-symbols-outlined text-3xl">calendar_month</span>
+              <span class="font-bold text-lg">Kalender Akademik</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+              Unduh kalender akademik semester ini untuk melihat jadwal perkuliahan dan libur.
+            </p>
+            <button class="text-primary font-bold text-sm hover:underline">Download PDF</button>
+          </div>
+        </div>
+        <div class="lg:w-2/3 flex flex-col gap-4">
+          <div
+            class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div
+              class="flex-shrink-0 w-full sm:w-24 h-24 bg-gray-100 dark:bg-[#1e232e] rounded-lg flex flex-col items-center justify-center text-center border border-gray-200 dark:border-gray-700">
+              <span class="text-red-500 font-bold text-sm uppercase">Okt</span>
+              <span class="text-slate-900 dark:text-white text-3xl font-black">12</span>
+            </div>
+            <div class="flex flex-col justify-center gap-1">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>
+                  09:00 - 15:00</span>
+                <span>•</span>
+                <span>Aula Kemala</span>
+              </div>
+              <h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">
+                Seminar Nasional: Artificial Intelligence for Future Business</h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Pembicara: Prof. Dr. Budi Santoso (Expert AI)</p>
+            </div>
+            <div class="sm:ml-auto flex items-center">
+              <span
+                class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div
+              class="flex-shrink-0 w-full sm:w-24 h-24 bg-gray-100 dark:bg-[#1e232e] rounded-lg flex flex-col items-center justify-center text-center border border-gray-200 dark:border-gray-700">
+              <span class="text-red-500 font-bold text-sm uppercase">Okt</span>
+              <span class="text-slate-900 dark:text-white text-3xl font-black">20</span>
+            </div>
+            <div class="flex flex-col justify-center gap-1">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>
+                  08:00 - 17:00</span>
+                <span>•</span>
+                <span>Main Hall</span>
+              </div>
+              <h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">
+                Esa Unggul Career Fair 2023</h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Terbuka untuk umum, diikuti oleh 50+ perusahaan
+                multinasional.</p>
+            </div>
+            <div class="sm:ml-auto flex items-center">
+              <span
+                class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div
+              class="flex-shrink-0 w-full sm:w-24 h-24 bg-gray-100 dark:bg-[#1e232e] rounded-lg flex flex-col items-center justify-center text-center border border-gray-200 dark:border-gray-700">
+              <span class="text-red-500 font-bold text-sm uppercase">Okt</span>
+              <span class="text-slate-900 dark:text-white text-3xl font-black">25</span>
+            </div>
+            <div class="flex flex-col justify-center gap-1">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>
+                  13:00 - 16:00</span>
+                <span>•</span>
+                <span>R. Sidang Utama</span>
+              </div>
+              <h3 class="text-slate-900 dark:text-white text-lg font-bold group-hover:text-primary transition-colors">
+                Workshop: Creative Writing &amp; Journalism</h3>
+              <p class="text-slate-500 dark:text-slate-400 text-sm">Workshop kepenulisan bersama jurnalis senior Tempo.
+              </p>
+            </div>
+            <div class="sm:ml-auto flex items-center">
+              <span
+                class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-white dark:bg-[#161b24] w-full" id="publications">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col items-center text-center gap-4 mb-12">
+          <span
+            class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Jurnal
+            &amp; Riset</span>
+          <h2 class="text-slate-900 dark:text-white text-3xl sm:text-4xl font-black">Publikasi Unggulan</h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-2xl">
+            Kami mendorong sivitas akademika untuk terus berkarya melalui penelitian yang berdampak bagi masyarakat.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div
+            class="p-8 rounded-2xl bg-background-light dark:bg-surface-dark hover:shadow-lg transition-shadow border border-transparent hover:border-primary/20">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded">Ekonomi</span>
+              <span class="text-xs text-slate-400">Published: Sep 2023</span>
+            </div>
+            <h3 class="text-slate-900 dark:text-white text-xl font-bold mb-3 leading-snug">
+              Analisis Dampak Transformasi Ekonomi Digital terhadap UMKM di Jakarta Barat
+            </h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+              Penelitian ini mengkaji bagaimana adopsi teknologi digital mempengaruhi pertumbuhan pendapatan UMKM pasca
+              pandemi...
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="size-8 rounded-full bg-gray-300 overflow-hidden">
+                <img class="w-full h-full object-cover" data-alt="Researcher portrait"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPd9NKqnCgg24svfsx-fz0MrkUPQJW5dlgr1EbsaQSajmu95iNgcsIFzujVvF-Fj52Sdo_weniK9HFRGP31u-CLnj9ft6UBCvIOOy47HyEwx-_fVkPio1kFhfYL6A6oCCq3dpjp4M6fHv1tobSF5Wm-Ml5OthdWMc-SOFBQkk7BiZi0uNicHdeL-XVf3nnokEtKCKtPZUiugbfdsZUvVeVQNf-xamLpArX9JUgrUuenpmmsnt1aCmIT8aZeCSbaVmuHvgf16vcbwE" />
+              </div>
+              <div class="text-sm">
+                <p class="text-slate-900 dark:text-white font-medium">Dr. Siti Rahmawati</p>
+                <p class="text-slate-500 text-xs">Fakultas Ekonomi &amp; Bisnis</p>
+              </div>
+              <button class="ml-auto text-primary text-sm font-bold hover:underline">Read Paper</button>
+            </div>
+          </div>
+          <div
+            class="p-8 rounded-2xl bg-background-light dark:bg-surface-dark hover:shadow-lg transition-shadow border border-transparent hover:border-primary/20">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-xs font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded">Sains &amp; Tek</span>
+              <span class="text-xs text-slate-400">Published: Aug 2023</span>
+            </div>
+            <h3 class="text-slate-900 dark:text-white text-xl font-bold mb-3 leading-snug">
+              Inovasi Material Ramah Lingkungan untuk Konstruksi Bangunan Tahan Gempa
+            </h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+              Pengembangan komposit baru berbasis limbah plastik yang memiliki elastisitas tinggi dan tahan terhadap
+              guncangan seismik...
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="size-8 rounded-full bg-gray-300 overflow-hidden">
+                <img class="w-full h-full object-cover" data-alt="Researcher portrait"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUGg9ew0y5dW87rmfXrnjlmrhktVu9hppql8Z9GpS1uq5QA6keUA0DP1dB1q1-MYMyv-U5Q7MbyG40Td87ZX2aTQuHfC-aUXPnlFL1p6pS6OmLyaXxRcsBnJExT9o5NcyCRAjPv9cgKCGRllCOs8qZXtdAMeyW-PvGm9PpaNP_FpsEIXOS7Bf6KC30HQmSvOanaQUNpM5VZqt2hAI3BRJXfTvEEx2svrL1AKThvR3dCpf66onBuffY_LHQgawASkUlmIuqz_h5Gds" />
+              </div>
+              <div class="text-sm">
+                <p class="text-slate-900 dark:text-white font-medium">Ir. Handoko Wibowo</p>
+                <p class="text-slate-500 text-xs">Fakultas Teknik</p>
+              </div>
+              <button class="ml-auto text-primary text-sm font-bold hover:underline">Read Paper</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-surface-dark pt-16 pb-8 text-white">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3 text-white">
+              <div class="size-8">
+                <svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"
+                    fill="currentColor"></path>
+                  <path clip-rule="evenodd"
+                    d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z"
+                    fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold">Universitas Esa Unggul</h2>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Jalan Arjuna Utara No.9, Kebon Jeruk,<br />Jakarta Barat 11510<br />
+              Telp: (021) 5674223
+            </p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h4 class="font-bold text-white mb-2">Akademik</h4>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Fakultas &amp; Program Studi</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Pendaftaran Mahasiswa Baru</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Beasiswa</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Kalender Akademik</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h4 class="font-bold text-white mb-2">Informasi</h4>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Berita &amp; Artikel</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Karir Dosen &amp; Staf</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Layanan Mahasiswa</a>
+            <a class="text-slate-400 hover:text-white text-sm" href="#">Perpustakaan Digital</a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h4 class="font-bold text-white">Tetap Terhubung</h4>
+            <div class="flex flex-col gap-2">
+              <input
+                class="bg-[#1e232e] border-none rounded-lg px-4 py-2 text-sm text-white focus:ring-2 focus:ring-primary"
+                placeholder="Email Anda" type="email" />
+              <button
+                class="bg-primary hover:bg-blue-600 text-white font-bold py-2 rounded-lg text-sm transition-colors">Subscribe</button>
+            </div>
+            <div class="flex gap-4 mt-2">
+              <a class="text-slate-400 hover:text-white transition-colors" href="#"><span
+                  class="material-symbols-outlined">public</span></a>
+              <a class="text-slate-400 hover:text-white transition-colors" href="#"><span
+                  class="material-symbols-outlined">alternate_email</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-slate-500 text-sm">© 2023 Universitas Esa Unggul. All rights reserved.</p>
+          <div class="flex gap-6">
+            <a class="text-slate-500 hover:text-white text-sm" href="#">Privacy Policy</a>
+            <a class="text-slate-500 hover:text-white text-sm" href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Check authentication status and update button
+    function updateAuthButton() {
+      const token = localStorage.getItem('token');
+      const authButton = document.getElementById('authButton');
+      
+      if (token) {
+        authButton.href = 'dashboard.html';
+        authButton.querySelector('span').textContent = 'Dashboard';
+      } else {
+        authButton.href = 'login.html';
+        authButton.querySelector('span').textContent = 'Login Portal';
+      }
+    }
+    
+    // Run on page load
+    updateAuthButton();
+  </script>
+
+</body>
+
+</html>

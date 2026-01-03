@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bantuan Akun - Universitas Esa Unggul</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <div
+        class="relative flex w-full flex-col bg-white dark:bg-[#1a202c] border-b border-[#f0f2f4] dark:border-[#2d3748]">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 flex flex-1 justify-center py-3">
+                <div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap">
+                        <div class="flex items-center gap-4 text-[#111318] dark:text-white">
+                            <div class="size-8 text-primary">
+                                <svg class="w-full h-full" fill="none" viewbox="0 0 48 48"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"
+                                        fill="currentColor"></path>
+                                    <path clip-rule="evenodd"
+                                        d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z"
+                                        fill="currentColor" fill-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Universitas Esa Unggul</h2>
+                        </div>
+                        <div class="hidden lg:flex flex-1 justify-end gap-8">
+                            <div class="flex items-center gap-9">
+                                <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="index.html">Beranda</a>
+                                <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Prestasi</a>
+                                <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Event</a>
+                                <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Publikasi</a>
+                            </div>
+                            <button
+                                class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+                                <span class="truncate">Login</span>
+                            </button>
+                        </div>
+                        <div class="lg:hidden">
+                            <button class="text-[#111318] dark:text-white p-2">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-[1200px] mx-auto px-4 py-8 md:px-10 lg:px-20 lg:py-12">
+        <!-- Hero Section -->
+        <section class="flex flex-col gap-6 mb-12 text-center md:text-left">
+            <div class="w-full">
+                <h1
+                    class="text-[#111318] dark:text-white text-3xl md:text-5xl font-black leading-tight tracking-[-0.033em] mb-4">
+                    Kendala Masuk Akun? <br class="hidden md:block" />Kami Siap Membantu
+                </h1>
+                <p class="text-[#616f89] dark:text-gray-400 text-lg font-normal leading-normal max-w-[720px]">
+                    Jika Anda mengalami kesulitan mengakses akun Akademik, E-Learning, atau layanan digital lainnya,
+                    hubungi layanan resepsionis 24 jam Universitas Esa Unggul atau isi formulir pemulihan di bawah ini.
+                </p>
+            </div>
+        </section>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left Column: Contact Methods -->
+            <div class="lg:col-span-5 flex flex-col gap-8 order-2 lg:order-1">
+                <h2 class="text-[#111318] dark:text-white text-2xl font-bold leading-tight">Kontak Darurat</h2>
+                <div class="flex flex-col gap-4">
+                    <!-- Phone Card -->
+                    <div
+                        class="flex gap-4 rounded-xl border border-[#dbdfe6] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] p-6 items-start hover:shadow-md transition-shadow">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary shrink-0">
+                            <span class="material-symbols-outlined text-2xl">call</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <h3 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Telepon 24 Jam
+                            </h3>
+                            <p class="text-[#616f89] dark:text-gray-400 text-sm mb-2">Respon cepat untuk keadaan
+                                mendesak.</p>
+                            <a class="text-primary font-bold text-lg hover:underline" href="tel:0215674223">(021)
+                                567-4223</a>
+                        </div>
+                    </div>
+                    <!-- Email Card -->
+                    <div
+                        class="flex gap-4 rounded-xl border border-[#dbdfe6] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] p-6 items-start hover:shadow-md transition-shadow">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary shrink-0">
+                            <span class="material-symbols-outlined text-2xl">mail</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <h3 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Email Helpdesk
+                            </h3>
+                            <p class="text-[#616f89] dark:text-gray-400 text-sm mb-2">Untuk kendala teknis yang
+                                memerlukan lampiran.</p>
+                            <a class="text-primary font-bold text-lg hover:underline break-all"
+                                href="mailto:helpdesk@esaunggul.ac.id">helpdesk@esaunggul.ac.id</a>
+                        </div>
+                    </div>
+                    <!-- Live Chat Card -->
+                    <div
+                        class="flex gap-4 rounded-xl border border-[#dbdfe6] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] p-6 items-start hover:shadow-md transition-shadow">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary shrink-0">
+                            <span class="material-symbols-outlined text-2xl">chat</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <h3 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Live Chat</h3>
+                            <p class="text-[#616f89] dark:text-gray-400 text-sm mb-2">Chat langsung dengan staff IT
+                                support kami.</p>
+                            <button class="text-primary font-bold text-base hover:underline text-left">Mulai Percakapan
+                                →</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mini FAQ -->
+                <div class="mt-4 p-6 bg-primary/5 dark:bg-primary/10 rounded-xl border border-primary/10">
+                    <h3 class="font-bold text-[#111318] dark:text-white mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">help</span>
+                        Pertanyaan Umum
+                    </h3>
+                    <div class="space-y-3">
+                        <details class="group">
+                            <summary
+                                class="flex justify-between items-center font-medium cursor-pointer list-none text-sm text-[#111318] dark:text-gray-200">
+                                <span>Bagaimana cara reset password mandiri?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <span class="material-symbols-outlined text-lg">expand_more</span>
+                                </span>
+                            </summary>
+                            <p class="text-[#616f89] dark:text-gray-400 text-sm mt-2 group-open:animate-fadeIn">
+                                Kunjungi halaman login, klik "Lupa Password", dan ikuti instruksi yang dikirimkan ke
+                                email terdaftar Anda.
+                            </p>
+                        </details>
+                        <div class="h-px bg-gray-200 dark:bg-gray-700"></div>
+                        <details class="group">
+                            <summary
+                                class="flex justify-between items-center font-medium cursor-pointer list-none text-sm text-[#111318] dark:text-gray-200">
+                                <span>Berapa lama tiket bantuan diproses?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <span class="material-symbols-outlined text-lg">expand_more</span>
+                                </span>
+                            </summary>
+                            <p class="text-[#616f89] dark:text-gray-400 text-sm mt-2 group-open:animate-fadeIn">
+                                Tiket yang masuk melalui formulir atau email biasanya diproses dalam waktu 1x24 jam pada
+                                hari kerja.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Form -->
+            <div class="lg:col-span-7 order-1 lg:order-2">
+                <div
+                    class="bg-white dark:bg-[#1a202c] rounded-2xl shadow-sm border border-[#f0f2f4] dark:border-[#2d3748] p-6 md:p-10 sticky top-8">
+                    <h2 class="text-[#111318] dark:text-white text-2xl font-bold leading-tight mb-6">Formulir Pemulihan
+                        Akun</h2>
+                    <form class="flex flex-col gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <label class="flex flex-col flex-1">
+                                <p class="text-[#111318] dark:text-gray-200 text-sm font-semibold leading-normal pb-2">
+                                    Nama Lengkap</p>
+                                <div class="relative">
+                                    <input
+                                        class="w-full rounded-lg border border-[#dbdfe6] dark:border-[#4a5568] bg-white dark:bg-[#2d3748] dark:text-white px-4 py-3 text-base focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                                        placeholder="Cth: Budi Santoso" />
+                                    <span
+                                        class="material-symbols-outlined absolute right-3 top-3.5 text-gray-400 text-xl pointer-events-none">person</span>
+                                </div>
+                            </label>
+                            <label class="flex flex-col flex-1">
+                                <p class="text-[#111318] dark:text-gray-200 text-sm font-semibold leading-normal pb-2">
+                                    Nomor Induk Mahasiswa (NIM)</p>
+                                <div class="relative">
+                                    <input
+                                        class="w-full rounded-lg border border-[#dbdfe6] dark:border-[#4a5568] bg-white dark:bg-[#2d3748] dark:text-white px-4 py-3 text-base focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                                        placeholder="Cth: 2023010101" />
+                                    <span
+                                        class="material-symbols-outlined absolute right-3 top-3.5 text-gray-400 text-xl pointer-events-none">badge</span>
+                                </div>
+                            </label>
+                        </div>
+                        <label class="flex flex-col flex-1">
+                            <p class="text-[#111318] dark:text-gray-200 text-sm font-semibold leading-normal pb-2">Email
+                                Alternatif</p>
+                            <div class="relative">
+                                <input
+                                    class="w-full rounded-lg border border-[#dbdfe6] dark:border-[#4a5568] bg-white dark:bg-[#2d3748] dark:text-white px-4 py-3 text-base focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                                    placeholder="email.pribadi@gmail.com" type="email" />
+                                <span
+                                    class="material-symbols-outlined absolute right-3 top-3.5 text-gray-400 text-xl pointer-events-none">alternate_email</span>
+                            </div>
+                            <p class="text-xs text-[#616f89] dark:text-gray-500 mt-1">Kami akan mengirimkan instruksi
+                                pemulihan ke email ini.</p>
+                        </label>
+                        <label class="flex flex-col flex-1">
+                            <p class="text-[#111318] dark:text-gray-200 text-sm font-semibold leading-normal pb-2">Jenis
+                                Kendala</p>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none rounded-lg border border-[#dbdfe6] dark:border-[#4a5568] bg-white dark:bg-[#2d3748] dark:text-white px-4 py-3 text-base focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors pr-10">
+                                    <option disabled="" selected="" value="">Pilih masalah yang Anda alami</option>
+                                    <option value="forgot_password">Lupa Password</option>
+                                    <option value="locked_account">Akun Terkunci / Suspend</option>
+                                    <option value="cant_access_elearning">Tidak Bisa Akses E-Learning</option>
+                                    <option value="other">Lainnya</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined absolute right-3 top-3.5 text-gray-400 text-xl pointer-events-none">expand_more</span>
+                            </div>
+                        </label>
+                        <label class="flex flex-col flex-1">
+                            <p class="text-[#111318] dark:text-gray-200 text-sm font-semibold leading-normal pb-2">
+                                Deskripsi Masalah</p>
+                            <textarea
+                                class="w-full rounded-lg border border-[#dbdfe6] dark:border-[#4a5568] bg-white dark:bg-[#2d3748] dark:text-white px-4 py-3 text-base focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors min-h-[120px]"
+                                placeholder="Jelaskan detail kendala Anda..."></textarea>
+                        </label>
+                        <div class="pt-2">
+                            <button
+                                class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
+                                type="button">
+                                <span class="truncate">Kirim Permintaan Bantuan</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Simple Footer -->
+    <footer class="w-full border-t border-[#f0f2f4] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] py-8 mt-auto">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-[#616f89] dark:text-gray-400 text-sm">© 2024 Universitas Esa Unggul. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-[#616f89] dark:text-gray-400 text-sm hover:text-primary transition-colors"
+                    href="#">Kebijakan Privasi</a>
+                <a class="text-[#616f89] dark:text-gray-400 text-sm hover:text-primary transition-colors"
+                    href="#">Syarat &amp; Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

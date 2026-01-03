@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - PresmasEsgul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .endpoint { background: #f8fafc; border-left: 4px solid #3b82f6; }
+        .method-get { background: #dcfce7; color: #166534; }
+        .method-post { background: #dbeafe; color: #1e40af; }
+        .method-put { background: #fef3c7; color: #92400e; }
+        .method-delete { background: #fee2e2; color: #991b1b; }
+        pre { background: #1e293b; color: #e2e8f0; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-6xl mx-auto p-8">
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h1 class="text-4xl font-bold text-blue-600 mb-2">PresmasEsgul API</h1>
+            <p class="text-gray-600">Dokumentasi REST API untuk Sistem Prestasi & Publikasi Mahasiswa</p>
+            <div class="mt-4 flex gap-4">
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">Version 1.0</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">Base URL: /api</span>
+            </div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">🔐 Authentication</h2>
+            
+            <!-- Login -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-post px-3 py-1 rounded font-bold text-sm">POST</span>
+                    <code class="text-lg font-mono">/auth/login.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Login pengguna dengan NIM dan password</p>
+                
+                <h4 class="font-bold mb-2">Request Body:</h4>
+                <pre class="p-4 rounded-lg mb-4 overflow-x-auto"><code>{
+  "nim": "20211001",
+  "password": "admin123"
+}</code></pre>
+
+                <h4 class="font-bold mb-2">Response (200 OK):</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>{
+  "success": true,
+  "message": "Login berhasil",
+  "token": "a1b2c3d4e5f6...",
+  "user": {
+    "id": 2,
+    "nim": "20211001",
+    "nama": "Sarah Amalia",
+    "email": "sarah.amalia@esaunggul.ac.id",
+    "role": "mahasiswa",
+    "fakultas": "Fakultas Ilmu Komputer",
+    "jurusan": "Teknik Informatika"
+  }
+}</code></pre>
+            </div>
+
+            <!-- Register -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-post px-3 py-1 rounded font-bold text-sm">POST</span>
+                    <code class="text-lg font-mono">/auth/register.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Registrasi pengguna baru</p>
+                
+                <h4 class="font-bold mb-2">Request Body:</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>{
+  "nim": "20231004",
+  "nama": "John Doe",
+  "email": "john.doe@esaunggul.ac.id",
+  "password": "password123",
+  "fakultas": "Fakultas Teknik",
+  "jurusan": "Teknik Informatika",
+  "angkatan": 2023
+}</code></pre>
+            </div>
+
+            <!-- Verify Token -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-get px-3 py-1 rounded font-bold text-sm">GET</span>
+                    <code class="text-lg font-mono">/auth/verify.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Verifikasi token yang sedang aktif</p>
+                
+                <h4 class="font-bold mb-2">Headers:</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>Authorization: Bearer {token}</code></pre>
+            </div>
+
+            <!-- Logout -->
+            <div class="endpoint p-6 rounded-lg">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-post px-3 py-1 rounded font-bold text-sm">POST</span>
+                    <code class="text-lg font-mono">/auth/logout.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Logout dan hapus session token</p>
+                
+                <h4 class="font-bold mb-2">Headers:</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>Authorization: Bearer {token}</code></pre>
+            </div>
+        </div>
+
+        <!-- Prestasi -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">🏆 Prestasi (Achievements)</h2>
+            
+            <!-- Get All Prestasi -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-get px-3 py-1 rounded font-bold text-sm">GET</span>
+                    <code class="text-lg font-mono">/prestasi/index.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Ambil daftar prestasi dengan filter dan pagination</p>
+                
+                <h4 class="font-bold mb-2">Query Parameters:</h4>
+                <ul class="list-disc list-inside mb-4 space-y-1">
+                    <li><code>kategori</code> (optional): akademik | non-akademik</li>
+                    <li><code>tingkat</code> (optional): internasional | nasional | regional | kampus</li>
+                    <li><code>search</code> (optional): Keyword pencarian</li>
+                    <li><code>user_id</code> (optional): Filter by user</li>
+                    <li><code>page</code> (optional): Halaman (default: 1)</li>
+                    <li><code>per_page</code> (optional): Item per halaman (default: 12)</li>
+                </ul>
+
+                <h4 class="font-bold mb-2">Example:</h4>
+                <pre class="p-4 rounded-lg mb-4 overflow-x-auto"><code>GET /api/prestasi/index.php?kategori=akademik&page=1&per_page=10</code></pre>
+
+                <h4 class="font-bold mb-2">Response:</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "judul": "Medali Emas PIMNAS 2023",
+      "deskripsi": "...",
+      "kategori": "akademik",
+      "tingkat": "nasional",
+      "nama_mahasiswa": "Sarah Amalia",
+      "fakultas": "Fakultas Ilmu Komputer"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 10,
+    "total_records": 25,
+    "total_pages": 3
+  }
+}</code></pre>
+            </div>
+
+            <!-- Get Prestasi Detail -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-get px-3 py-1 rounded font-bold text-sm">GET</span>
+                    <code class="text-lg font-mono">/prestasi/detail.php?id={id}</code>
+                </div>
+                <p class="text-gray-600 mb-4">Ambil detail prestasi berdasarkan ID</p>
+            </div>
+
+            <!-- Create Prestasi -->
+            <div class="endpoint p-6 rounded-lg">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-post px-3 py-1 rounded font-bold text-sm">POST</span>
+                    <code class="text-lg font-mono">/prestasi/create.php</code>
+                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded text-xs font-bold">🔒 Auth Required</span>
+                </div>
+                <p class="text-gray-600 mb-4">Tambah prestasi baru (memerlukan login)</p>
+                
+                <h4 class="font-bold mb-2">Request Body:</h4>
+                <pre class="p-4 rounded-lg overflow-x-auto"><code>{
+  "judul": "Juara 1 Hackathon 2026",
+  "deskripsi": "Kompetisi pemrograman...",
+  "kategori": "akademik",
+  "tingkat": "nasional",
+  "peringkat": "Juara 1",
+  "nama_lomba": "Hackathon Indonesia",
+  "penyelenggara": "Kemendikbud",
+  "tanggal_lomba": "2026-03-15",
+  "lokasi": "Jakarta",
+  "dosen_pembimbing": "Dr. Budi"
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Publikasi -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">📚 Publikasi (Publications)</h2>
+            
+            <!-- Get All Publikasi -->
+            <div class="endpoint p-6 rounded-lg mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-get px-3 py-1 rounded font-bold text-sm">GET</span>
+                    <code class="text-lg font-mono">/publikasi/index.php</code>
+                </div>
+                <p class="text-gray-600 mb-4">Ambil daftar publikasi dengan filter</p>
+                
+                <h4 class="font-bold mb-2">Query Parameters:</h4>
+                <ul class="list-disc list-inside mb-4 space-y-1">
+                    <li><code>jenis</code> (optional): jurnal | skripsi | tesis | buku | proposal_pkm</li>
+                    <li><code>tahun</code> (optional): Tahun terbit</li>
+                    <li><code>kategori</code> (optional): Kategori publikasi</li>
+                    <li><code>search</code> (optional): Keyword pencarian</li>
+                    <li><code>page</code>, <code>per_page</code>: Pagination</li>
+                </ul>
+            </div>
+
+            <!-- Get Publikasi Detail -->
+            <div class="endpoint p-6 rounded-lg">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="method-get px-3 py-1 rounded font-bold text-sm">GET</span>
+                    <code class="text-lg font-mono">/publikasi/detail.php?id={id}</code>
+                </div>
+                <p class="text-gray-600 mb-4">Ambil detail publikasi berdasarkan ID</p>
+            </div>
+        </div>
+
+        <!-- Error Codes -->
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">⚠️ HTTP Status Codes</h2>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <div class="font-bold text-green-800">200 OK</div>
+                    <div class="text-sm text-green-600">Request berhasil</div>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <div class="font-bold text-blue-800">201 Created</div>
+                    <div class="text-sm text-blue-600">Data berhasil dibuat</div>
+                </div>
+                <div class="p-4 bg-yellow-50 rounded-lg">
+                    <div class="font-bold text-yellow-800">400 Bad Request</div>
+                    <div class="text-sm text-yellow-600">Request tidak valid</div>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg">
+                    <div class="font-bold text-red-800">401 Unauthorized</div>
+                    <div class="text-sm text-red-600">Token tidak valid/expired</div>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg">
+                    <div class="font-bold text-red-800">404 Not Found</div>
+                    <div class="text-sm text-red-600">Data tidak ditemukan</div>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg">
+                    <div class="font-bold text-red-800">500 Server Error</div>
+                    <div class="text-sm text-red-600">Kesalahan server</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-8 text-gray-600">
+            <p>© 2026 Universitas Esa Unggul | <a href="README.md" class="text-blue-600 hover:underline">Full Documentation</a></p>
+        </div>
+    </div>
+</body>
+</html>

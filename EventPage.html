@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Event - Universitas Esa Unggul</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Noto+Sans:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#195de6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "surface-dark": "#1a2232",
+                        "surface-darker": "#243047",
+                        "text-secondary": "#93a5c8"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Lexend', 'Noto Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Top Navigation -->
+    <header
+        class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-[#111318]/90 backdrop-blur-md">
+        <div class="flex items-center justify-between px-6 py-4 lg:px-10 max-w-[1280px] mx-auto">
+            <div class="flex items-center gap-4">
+                <div class="size-10 text-primary">
+                    <svg class="h-full w-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"
+                            fill="currentColor"></path>
+                        <path clip-rule="evenodd"
+                            d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z"
+                            fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight hidden sm:block">Universitas Esa
+                    Unggul</h2>
+            </div>
+            <div class="hidden lg:flex items-center gap-9">
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    href="index.html">Beranda</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    href="http://localhost/Magang/AboutPage.html">Profile</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    href="http://localhost/Magang/PrestasiPage.html">Prestasi</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    href="http://localhost/Magang/EventPage.html">Event</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                    href="http://localhost/Magang/PublikasiPage.html">Publikasi</a>
+            </div>
+            <a href="login.html" id="authButton"
+                class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold leading-normal">
+                <span class="truncate">Login Portal</span>
+            </a>
+        </div>
+    </header>
+    <main class="flex-grow flex flex-col items-center w-full px-5 md:px-10 py-5">
+        <div class="w-full max-w-7xl flex flex-col gap-10">
+            <!-- Hero Section -->
+            <section class="w-full">
+                <div class="relative w-full rounded-2xl overflow-hidden min-h-[480px] bg-cover bg-center bg-no-repeat flex flex-col justify-end p-6 md:p-10 group"
+                    data-alt="Detailed abstract geometric pattern representing artificial intelligence and networking"
+                    style='background-image: linear-gradient(180deg, rgba(17, 22, 33, 0.1) 0%, rgba(17, 22, 33, 0.95) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNpHUfBmJ3hdl4e5fItTXtgOD8GOvtcopO-BKsy0ooEaBrM8CEpz1uy4-rMuBHVhDUWYxG1ZVivjDwnLW5ZTOdtMiNJ7A7pNIPedVZSobCfsSS6-TyOgoUV4kvQ2YtUtmOK3bzZFfXkzs_JKQEFgBhW6LMDqcNGNyXlZrXM2H7oakB1bs7RDbo3wrPYyhsuR-tkEaks76kiJmv_FKLoZBL829kOp9kchpsSlKEgHW5eIYh9vpWzf3pdDnEqbo5IOLwWwpM4HCQp34");'>
+                    <div
+                        class="absolute top-6 left-6 md:top-10 md:left-10 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider">
+                        Featured Event</div>
+                    <div
+                        class="relative z-10 max-w-3xl transform transition-transform duration-500 group-hover:-translate-y-1">
+                        <h1
+                            class="text-white text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-4 drop-shadow-sm">
+                            National Seminar on AI 2024
+                        </h1>
+                        <p class="text-slate-200 text-base md:text-lg max-w-2xl mb-8 leading-relaxed">
+                            Bergabunglah dengan para ahli industri, peneliti, dan inovator untuk membahas masa depan
+                            kecerdasan buatan, dampaknya terhadap etika global, dan transformasi digital di Indonesia.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button
+                                class="flex items-center justify-center rounded-xl h-12 px-8 bg-primary hover:bg-blue-600 text-white text-base font-bold transition-all shadow-lg shadow-primary/30">
+                                Daftar Sekarang
+                            </button>
+                            <button
+                                class="flex items-center justify-center rounded-xl h-12 px-8 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-base font-bold border border-white/20 transition-all">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Filter & Search Section -->
+            <section
+                class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight mb-4 md:mb-0">Jelajahi
+                        Event</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button
+                        class="flex h-10 items-center justify-center px-5 rounded-full bg-primary text-white text-sm font-medium shadow-md shadow-primary/20 transition-transform hover:scale-105">
+                        Semua
+                    </button>
+                    <button
+                        class="flex h-10 items-center justify-center px-5 rounded-full bg-slate-100 dark:bg-surface-darker hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">
+                        Akademik
+                    </button>
+                    <button
+                        class="flex h-10 items-center justify-center px-5 rounded-full bg-slate-100 dark:bg-surface-darker hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">
+                        Olahraga
+                    </button>
+                    <button
+                        class="flex h-10 items-center justify-center px-5 rounded-full bg-slate-100 dark:bg-surface-darker hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">
+                        Seni &amp; Budaya
+                    </button>
+                    <button
+                        class="flex h-10 items-center justify-center px-5 rounded-full bg-slate-100 dark:bg-surface-darker hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">
+                        Karir
+                    </button>
+                </div>
+            </section>
+            <!-- Event Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Event Card 1 -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="People networking in a modern conference hall with warm lighting"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdFN9PpYFYUhAgjMKU97w1fjPF2Me8_k5OQz6M0TwwBsCWy07vPS8RELhX_KX9MHTT3XWE7Fm_qPBxmyZO0gfC1U_g_ndHqIFwdjMzn-PJey2w7VzvgBtVXtBpg8wNTo73lOOd09dSzcXL_ia0tQgIPlqFKR1maexcv4CCDEFVuXpwzM-hB4NGqHzaoil3f3i1HRYWPBw85O430Kj8u9eW0DFg0J3oQKpA8MQ53jDsbVX2tZnMSMmPwBWE9LduqsMKpAq0yIKnwZU");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">OKT</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">12</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-blue-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Karir</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            Campus Hiring Week 2024</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>09:00 - 16:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Ballroom Kemala</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Temukan peluang karir impianmu bersama lebih dari 50 perusahaan ternama yang mencari talenta
+                            muda terbaik.
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Event Card 2 -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Students playing basketball in an indoor sports arena"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAl01yfZajYUtmO7ZjTMr3cmf1UT7XdWHlDQADg8Mqt4hSod7XgfNUTN8UrZvbPYTLXbC7bYXW9IPQnnRKKwSZp3xNASVUFPh7vhtN3T60RRRkQsJvXCU8ZcklJ64kzDzRk9xTDoixOHBKFZTjPyV441PVcy9KiHmPfBBiAeqw7tHW154luUmJo3hufxEkoC3lywyVSWqzCGQQ27cXCghwR359i9Ey4KRzvH-TCg2vjYjsY67BMgl1Es4Q2k9abAhhFOtxo6uL3qq8");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">NOV</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">05</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-orange-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Olahraga</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            Esa Unggul Basketball Championship</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>08:00 - 20:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Sports Center Arena</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Dukung tim basket kesayanganmu dalam kejuaraan antar universitas terbesar tahun ini. Jangan
+                            lewatkan aksi serunya!
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Event Card 3 -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Digital art exhibition with colorful lights and modern installations"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0DiNqHgCOXUR3gOnE4dVpz6d2Q9qa_QHq3WOSwsExmgzgPU6TaefJ-Q2MNyDF8vrvh1nJJ2hYzSJ6ETZBCf7R6Ox0bHiIUd45JD5m3-vC5b4eipK9EF3QmBmf6mY_6pJfPBW9tQT7NAhm0lLv1cxPwNtWAgykPwffCKN5je4dy6ieyefFItmJN18vzHRC0dflof8BHWbGn9I8dTJdOUzlmreTQVzyndCRZnSKhOSLt1I4875wX4bkcOFYWBbWV1cVadXob2jBt-A");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">NOV</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">15</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-purple-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Seni</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            Pameran Seni Digital: Future Visions</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>10:00 - 18:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Galeri Seni Lt. 1</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Eksplorasi karya seni digital mahasiswa DKV yang menggabungkan teknologi dan estetika
+                            futuristik.
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Event Card 4 -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Close up of hands writing in a notebook during a workshop"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6_dMVkyWSYr0I_HYN7zr5aAkBZ1fNkmBlfY88xw7dH4gPYVrgrekb3gP7RbWZSvL6rlStgIlMdjK3HHKxCB4-jdwxI6GANWcWUcxRJMRcYWu91GPHIenMbyRySlmnqmrlvMKvjXE_W3YS7SofNnz2toyUVRgvwfqpmEIrQ0sJh9g2DaSX8tFNQboeWjZ8kocEeN44f74Wkey_Aae6v3Qe2YGbCA52na9JV1ZUYzXZDEa7GRWntWZ1BKAwXJNwVJlFm3yh0PCbBn4");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">DES</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">02</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-green-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Workshop</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            Workshop Public Speaking</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>13:00 - 15:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Aula Utama</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Tingkatkan kepercayaan dirimu dalam berbicara di depan umum bersama pemateri handal.
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Event Card 5 -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Webinar interface on a laptop screen showing a virtual meeting"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgwrbk40xeDmkIOTpXXfT5EWUrdnTQYYrZ-R98HF9yzw5jAy7xkfPB2nKSW7uVGz-U1e8cPZp_4-SGIaIk9qvL072YvvNlbzHE8v-NktZH51uU0kFKCHsc5iIvpH_4sIVT5ZF-GlKi0jxL2PY0JYtosGkorvKSNtIWEkdflOfdtJDQhNUltVRV-LwGPV1cdt5zNM8ALswK6coucDfOyjAuKTQYOFDwmbDNMQjjY8g5cAbjEe9CYsdA4cHqbpqEiwH90ZxByl38NEI");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">DES</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">10</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-indigo-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Online</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            International Guest Lecture</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>14:00 - 16:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Zoom Meeting</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Kuliah tamu internasional membahas tren ekonomi global pasca-pandemi bersama Prof. John Doe.
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Event Card 6 (Empty State Placeholder if needed, but here populated) -->
+                <div
+                    class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                            data-alt="Group of students wearing graduation gowns throwing caps in the air"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3NBPV4-hgKr_hgHBCN4OuQVZPe3e3BUAMGU4aUOLvNUlyrNu0_82RL4NXJbxbz2HLJlLls35vpUqBvD-gKB4Rth9YsIYtjuf2Saxqjb_OD0SIMfb4Yi9rTFP3iC-5qpNJk8Bll_68tD1SE16GIht3uEIkxswQermf6rkKGlR0BDOzbzjBxGN5nkZ1DLgQRK-yPjplQWzi8dn_HP7mDmNDU-QEPf_A_JbDpVYxCQDkmwa_shxUaTVw_QtlP7IRyO4vjbEdwlwZ3fA");'>
+                        </div>
+                        <div
+                            class="absolute top-3 left-3 bg-white/90 dark:bg-[#111621]/90 backdrop-blur-sm rounded-lg p-2 text-center min-w-[60px] shadow-lg">
+                            <span class="block text-primary text-xs font-bold uppercase tracking-wider">JAN</span>
+                            <span class="block text-slate-900 dark:text-white text-xl font-black leading-none">20</span>
+                        </div>
+                        <div
+                            class="absolute top-3 right-3 bg-red-500/90 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Akademik</div>
+                    </div>
+                    <div class="flex flex-col flex-grow p-5">
+                        <h3
+                            class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                            Wisuda Angkatan 45</h3>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">schedule</span>
+                                <span>07:00 - 13:00 WIB</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-text-secondary text-sm">
+                                <span class="material-symbols-outlined text-base">location_on</span>
+                                <span>Grand Ballroom Jakarta</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-6">
+                            Perayaan kelulusan mahasiswa Universitas Esa Unggul tahun akademik 2023/2024.
+                        </p>
+                        <div class="mt-auto">
+                            <button
+                                class="w-full h-10 rounded-lg bg-slate-100 dark:bg-surface-darker text-primary text-sm font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Lihat Detail</span>
+                                <span
+                                    class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Pagination -->
+            <div class="flex justify-center pt-4 pb-12">
+                <button
+                    class="flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <span>Muat Lebih Banyak</span>
+                    <span class="material-symbols-outlined">expand_more</span>
+                </button>
+            </div>
+            <!-- Newsletter Subscription -->
+            <section
+                class="w-full bg-slate-100 dark:bg-surface-darker rounded-2xl p-8 md:p-12 mb-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Jangan Lewatkan Event Terbaru
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400">Dapatkan notifikasi langsung ke email Anda tentang
+                        seminar, kompetisi, dan kegiatan kampus.</p>
+                </div>
+                <div class="flex w-full md:w-auto min-w-[320px] gap-3">
+                    <input
+                        class="flex-1 rounded-xl bg-white dark:bg-[#111621] border border-slate-200 dark:border-slate-700 px-4 py-3 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                        placeholder="Masukkan email Anda" type="email" />
+                    <button
+                        class="bg-primary hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl transition-colors shadow-lg shadow-primary/25">
+                        Langganan
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Footer Simplified -->
+    <footer class="border-t border-slate-200 dark:border-[#243047] py-8 bg-white dark:bg-[#111621]">
+        <div
+            class="layout-container flex flex-col md:flex-row justify-between items-center px-5 md:px-10 max-w-7xl mx-auto gap-4">
+            <p class="text-slate-500 text-sm">© 2024 Universitas Esa Unggul. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                        class="material-symbols-outlined">public</span></a>
+                <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                        class="material-symbols-outlined">share</span></a>
+                <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                        class="material-symbols-outlined">mail</span></a>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+    // Check authentication status and update button
+    function updateAuthButton() {
+      const token = localStorage.getItem('token');
+      const authButton = document.getElementById('authButton');
+      
+      if (token) {
+        authButton.href = 'dashboard.html';
+        authButton.querySelector('span').textContent = 'Dashboard';
+      } else {
+        authButton.href = 'login.html';
+        authButton.querySelector('span').textContent = 'Masuk';
+      }
+    }
+    
+    // Run on page load
+    updateAuthButton();
+  </script>
+</body>
+
+</html>

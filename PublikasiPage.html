@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Arsip Publikasi Mahasiswa - Universitas Esa Unggul</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#195de6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "card-dark": "#1a2232",
+                        "border-dark": "#243047",
+                        "text-secondary": "#93a5c8",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden">
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- TopNavBar -->
+        <header
+            class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-[#111318]/90 backdrop-blur-md">
+            <div class="flex items-center justify-between px-6 py-4 lg:px-10 max-w-[1280px] mx-auto">
+                <div class="flex items-center gap-4">
+                    <div class="size-10 text-primary">
+                        <svg class="h-full w-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"
+                                fill="currentColor"></path>
+                            <path clip-rule="evenodd"
+                                d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z"
+                                fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight hidden sm:block">Universitas Esa
+                        Unggul</h2>
+                </div>
+                <div class="hidden lg:flex items-center gap-9">
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                        href="index.html">Beranda</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                        href="http://localhost/Magang/AboutPage.html">Profile</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                        href="http://localhost/Magang/PrestasiPage.html">Prestasi</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                        href="http://localhost/Magang/EventPage.html">Event</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium"
+                        href="http://localhost/Magang/PublikasiPage.html">Publikasi</a>
+                </div>
+                <a href="login.html" id="authButton"
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold leading-normal">
+                    <span class="truncate">Login Portal</span>
+                </a>
+            </div>
+        </header>
+        <main class="flex-1 flex flex-col">
+            <!-- Hero Section with Breadcrumbs -->
+            <section class="relative bg-background-dark border-b border-border-dark">
+                <!-- Decorative blurred background -->
+                <div
+                    class="absolute top-0 right-0 -z-10 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[100px] opacity-30">
+                </div>
+                <div class="px-6 md:px-20 lg:px-40 py-8">
+                    <div class="max-w-[1280px] mx-auto flex flex-col gap-6">
+                        <!-- Breadcrumbs -->
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <a class="text-text-secondary hover:text-white text-sm font-medium leading-normal flex items-center gap-1"
+                                href="#">
+                                <span class="material-symbols-outlined text-lg">home</span> Beranda
+                            </a>
+                            <span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+                            <span class="text-white text-sm font-medium leading-normal">Publikasi Mahasiswa</span>
+                        </div>
+                        <!-- Hero Content -->
+                        <div class="flex flex-col gap-6 py-6 md:py-10 text-center items-center">
+                            <h1
+                                class="text-white text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-[-0.033em]">
+                                Arsip Publikasi &amp; Riset
+                            </h1>
+                            <p class="text-text-secondary text-lg font-normal leading-normal max-w-2xl">
+                                Temukan karya inovatif, jurnal ilmiah, skripsi, dan penelitian terbaru dari civitas
+                                akademika Universitas Esa Unggul.
+                            </p>
+                            <!-- Search Bar -->
+                            <div class="w-full max-w-[600px] mt-4">
+                                <div
+                                    class="flex w-full items-stretch rounded-xl h-14 bg-card-dark border border-border-dark focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all shadow-lg">
+                                    <div class="text-text-secondary flex items-center justify-center pl-4 pr-2">
+                                        <span class="material-symbols-outlined">search</span>
+                                    </div>
+                                    <input
+                                        class="flex-1 bg-transparent border-none text-white placeholder:text-text-secondary focus:ring-0 text-base"
+                                        placeholder="Cari judul, penulis, atau kata kunci..." />
+                                    <div class="p-1.5">
+                                        <button
+                                            class="h-full px-6 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-colors flex items-center gap-2">
+                                            <span>Cari</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Quick Filters (Chips) -->
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button
+                                class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-primary text-white px-5 transition-transform hover:scale-105 active:scale-95">
+                                <span class="text-sm font-medium">Semua</span>
+                            </button>
+                            <button
+                                class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-card-dark border border-border-dark hover:border-text-secondary text-text-secondary hover:text-white px-5 transition-all">
+                                <span class="text-sm font-medium">Jurnal Ilmiah</span>
+                            </button>
+                            <button
+                                class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-card-dark border border-border-dark hover:border-text-secondary text-text-secondary hover:text-white px-5 transition-all">
+                                <span class="text-sm font-medium">Skripsi/Tesis</span>
+                            </button>
+                            <button
+                                class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-card-dark border border-border-dark hover:border-text-secondary text-text-secondary hover:text-white px-5 transition-all">
+                                <span class="text-sm font-medium">Buku</span>
+                            </button>
+                            <button
+                                class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-card-dark border border-border-dark hover:border-text-secondary text-text-secondary hover:text-white px-5 transition-all">
+                                <span class="text-sm font-medium">Proposal PKM</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Main Content Area -->
+            <section class="flex-1 px-6 md:px-20 lg:px-40 py-10 bg-background-light dark:bg-[#0f131a]">
+                <div class="max-w-[1280px] mx-auto flex flex-col lg:flex-row gap-8">
+                    <!-- Sidebar Filters -->
+                    <aside class="w-full lg:w-[280px] shrink-0 space-y-8">
+                        <div class="sticky top-24">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-white text-lg font-bold">Filter</h3>
+                                <button class="text-primary text-sm font-medium hover:underline">Reset</button>
+                            </div>
+                            <!-- Year Filter -->
+                            <div class="mb-6">
+                                <label class="block text-white text-sm font-medium mb-2">Tahun Terbit</label>
+                                <div class="relative">
+                                    <select
+                                        class="w-full h-10 bg-card-dark border border-border-dark text-white rounded-lg px-3 focus:ring-primary focus:border-primary appearance-none cursor-pointer">
+                                        <option>Semua Tahun</option>
+                                        <option>2024</option>
+                                        <option>2023</option>
+                                        <option>2022</option>
+                                        <option>2021</option>
+                                    </select>
+                                    <div class="absolute right-3 top-2.5 pointer-events-none text-text-secondary">
+                                        <span class="material-symbols-outlined text-xl">expand_more</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Faculty Filter -->
+                            <div class="mb-6">
+                                <label class="block text-white text-sm font-medium mb-3">Fakultas</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 cursor-pointer group">
+                                        <input
+                                            class="w-4 h-4 rounded border-border-dark bg-card-dark text-primary focus:ring-offset-background-dark focus:ring-primary"
+                                            type="checkbox" />
+                                        <span class="text-text-secondary group-hover:text-white text-sm">Ilmu
+                                            Komputer</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 cursor-pointer group">
+                                        <input
+                                            class="w-4 h-4 rounded border-border-dark bg-card-dark text-primary focus:ring-offset-background-dark focus:ring-primary"
+                                            type="checkbox" />
+                                        <span class="text-text-secondary group-hover:text-white text-sm">Ekonomi &amp;
+                                            Bisnis</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 cursor-pointer group">
+                                        <input
+                                            class="w-4 h-4 rounded border-border-dark bg-card-dark text-primary focus:ring-offset-background-dark focus:ring-primary"
+                                            type="checkbox" />
+                                        <span class="text-text-secondary group-hover:text-white text-sm">Ilmu
+                                            Komunikasi</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 cursor-pointer group">
+                                        <input
+                                            class="w-4 h-4 rounded border-border-dark bg-card-dark text-primary focus:ring-offset-background-dark focus:ring-primary"
+                                            type="checkbox" />
+                                        <span class="text-text-secondary group-hover:text-white text-sm">Teknik</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 cursor-pointer group">
+                                        <input
+                                            class="w-4 h-4 rounded border-border-dark bg-card-dark text-primary focus:ring-offset-background-dark focus:ring-primary"
+                                            type="checkbox" />
+                                        <span class="text-text-secondary group-hover:text-white text-sm">Desain &amp;
+                                            Seni Kreatif</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Sort Filter -->
+                            <div class="mb-6">
+                                <label class="block text-white text-sm font-medium mb-2">Urutkan</label>
+                                <div class="relative">
+                                    <select
+                                        class="w-full h-10 bg-card-dark border border-border-dark text-white rounded-lg px-3 focus:ring-primary focus:border-primary appearance-none cursor-pointer">
+                                        <option>Terbaru</option>
+                                        <option>Terpopuler</option>
+                                        <option>A-Z Judul</option>
+                                    </select>
+                                    <div class="absolute right-3 top-2.5 pointer-events-none text-text-secondary">
+                                        <span class="material-symbols-outlined text-xl">sort</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    <!-- Publication Grid -->
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-6">
+                            <p class="text-text-secondary text-sm">Menampilkan <span
+                                    class="text-white font-bold">12</span> dari <span
+                                    class="text-white font-bold">1,248</span> publikasi</p>
+                            <!-- Mobile Sort (Visible only on small screens) -->
+                            <button
+                                class="lg:hidden flex items-center gap-2 text-white text-sm font-medium bg-card-dark px-3 py-1.5 rounded-lg border border-border-dark">
+                                <span class="material-symbols-outlined text-lg">filter_list</span> Filter
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- Card 1 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-blue-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing technology">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-blue-400/10 px-2 py-1 text-xs font-medium text-blue-400 ring-1 ring-inset ring-blue-400/20">Jurnal
+                                            Ilmiah</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2024
+                                        <span>•</span>
+                                        <span>Fasilkom</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Analisis Algoritma Machine Learning pada Sistem Lalu Lintas Jakarta
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Budi
+                                        Santoso, S.Kom</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Penelitian ini membahas efektivitas penggunaan neural networks dalam memprediksi
+                                        titik kemacetan di Jakarta Selatan menggunakan data real-time CCTV.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <!-- Card 2 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-emerald-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing economy">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diamond-upholstery.png')] opacity-10">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-emerald-400/10 px-2 py-1 text-xs font-medium text-emerald-400 ring-1 ring-inset ring-emerald-400/20">Skripsi</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2023
+                                        <span>•</span>
+                                        <span>Ekonomi</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Dampak Digital Marketing Terhadap Keputusan Pembelian Gen Z
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Sarah
+                                        Amalia, S.E</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Studi kasus pada e-commerce fashion lokal, menganalisis perilaku konsumen
+                                        generasi Z dalam merespons iklan media sosial.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <!-- Card 3 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-purple-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing art">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-purple-400/10 px-2 py-1 text-xs font-medium text-purple-400 ring-1 ring-inset ring-purple-400/20">Artikel
+                                            Populer</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2024
+                                        <span>•</span>
+                                        <span>DKV</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Eksplorasi Tipografi Vernakular di Pasar Tradisional Jakarta
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Rizky
+                                        Perdana</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Dokumentasi visual dan analisis estetika tulisan tangan pedagang pasar sebagai
+                                        identitas visual kota yang otentik.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <!-- Card 4 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-orange-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing psychology">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diamond-upholstery.png')] opacity-10">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-orange-400/10 px-2 py-1 text-xs font-medium text-orange-400 ring-1 ring-inset ring-orange-400/20">Proposal
+                                            PKM</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2024
+                                        <span>•</span>
+                                        <span>Psikologi</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Aplikasi 'TemanCerita' untuk Kesehatan Mental Remaja
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Tim PKM
+                                        Psikologi</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Proposal pengembangan platform konseling sebaya berbasis aplikasi mobile untuk
+                                        mengurangi tingkat stres pada remaja sekolah menengah.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <!-- Card 5 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-cyan-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing communication">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-cyan-400/10 px-2 py-1 text-xs font-medium text-cyan-400 ring-1 ring-inset ring-cyan-400/20">Tesis</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2023
+                                        <span>•</span>
+                                        <span>Ilmu Komunikasi</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Strategi Komunikasi Krisis Pemerintah di Era Post-Truth
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Diana
+                                        Pertiwi, M.I.Kom</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Analisis wacana kritis terhadap pidato pejabat publik selama masa pandemi dan
+                                        respon masyarakat di media sosial Twitter.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <!-- Card 6 -->
+                            <article
+                                class="flex flex-col bg-card-dark rounded-xl border border-border-dark overflow-hidden hover:border-primary/50 transition-colors group">
+                                <div class="h-32 w-full bg-gradient-to-br from-rose-900 to-slate-900 relative overflow-hidden"
+                                    data-alt="Abstract gradient representing law">
+                                    <div
+                                        class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diamond-upholstery.png')] opacity-10">
+                                    </div>
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="inline-flex items-center rounded-md bg-rose-400/10 px-2 py-1 text-xs font-medium text-rose-400 ring-1 ring-inset ring-rose-400/20">Buku</span>
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1 gap-3">
+                                    <div class="flex items-center gap-2 text-xs text-text-secondary mb-1">
+                                        <span class="material-symbols-outlined text-base">calendar_today</span> 2022
+                                        <span>•</span>
+                                        <span>Hukum</span>
+                                    </div>
+                                    <h3
+                                        class="text-white text-lg font-bold leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                        Pengantar Hukum Siber di Indonesia: Teori dan Praktik
+                                    </h3>
+                                    <p class="text-primary text-sm font-medium hover:underline cursor-pointer">Prof. Dr.
+                                        Ahmad Zaki</p>
+                                    <p class="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-2">
+                                        Buku ajar komprehensif yang membahas aspek legalitas transaksi elektronik,
+                                        perlindungan data pribadi, dan kejahatan siber.
+                                    </p>
+                                    <div
+                                        class="mt-auto pt-4 border-t border-border-dark flex items-center justify-between">
+                                        <button
+                                            class="text-white text-sm font-medium hover:text-primary transition-colors">Lihat
+                                            Detail</button>
+                                        <button
+                                            class="size-8 flex items-center justify-center rounded-lg bg-border-dark hover:bg-primary text-white transition-colors"
+                                            title="Download PDF">
+                                            <span class="material-symbols-outlined text-lg">download</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <!-- Pagination -->
+                        <div class="flex justify-center mt-12 gap-2">
+                            <button
+                                class="flex items-center justify-center size-10 rounded-lg bg-card-dark border border-border-dark text-text-secondary hover:text-white hover:border-primary transition-colors">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            <button
+                                class="flex items-center justify-center size-10 rounded-lg bg-primary text-white font-bold">1</button>
+                            <button
+                                class="flex items-center justify-center size-10 rounded-lg bg-card-dark border border-border-dark text-text-secondary hover:text-white hover:border-primary transition-colors">2</button>
+                            <button
+                                class="flex items-center justify-center size-10 rounded-lg bg-card-dark border border-border-dark text-text-secondary hover:text-white hover:border-primary transition-colors">3</button>
+                            <span class="flex items-center justify-center size-10 text-text-secondary">...</span>
+                            <button
+                                class="flex items-center justify-center size-10 rounded-lg bg-card-dark border border-border-dark text-text-secondary hover:text-white hover:border-primary transition-colors">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="bg-card-dark border-t border-border-dark py-8 px-6 md:px-20 lg:px-40 mt-auto">
+            <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-text-secondary text-sm text-center md:text-left">© 2024 Universitas Esa Unggul. All
+                    rights reserved.</p>
+                <div class="flex gap-6">
+                    <a class="text-text-secondary hover:text-white text-sm" href="#">Privacy Policy</a>
+                    <a class="text-text-secondary hover:text-white text-sm" href="#">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+  <script>
+    // Check authentication status and update button
+    function updateAuthButton() {
+      const token = localStorage.getItem('token');
+      const authButton = document.getElementById('authButton');
+      
+      if (token) {
+        authButton.href = 'dashboard.html';
+        authButton.querySelector('span').textContent = 'Dashboard';
+      } else {
+        authButton.href = 'login.html';
+        authButton.querySelector('span').textContent = 'Login Portal';
+      }
+    }
+    
+    // Run on page load
+    updateAuthButton();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Prestasi - PresmasEsgul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-800 text-white flex-shrink-0 overflow-y-auto">
+            <div class="flex flex-col items-center justify-center p-4 border-b border-slate-700">
+                <div class="text-blue-400 mb-2">
+                    <span class="material-icons-outlined text-5xl">school</span>
+                </div>
+                <h1 class="text-center font-bold text-white text-lg">PresmasEsgul</h1>
+                <p class="text-center text-xs text-gray-400 mt-1">Esa Unggul</p>
+            </div>
+            
+            <nav class="p-4">
+                <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 mb-1">
+                    <span class="material-icons-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="DashboardPrestasi.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-blue-600 mb-1">
+                    <span class="material-icons-outlined">emoji_events</span>
+                    <span>Prestasi</span>
+                </a>
+                <a href="DashboardPublikasi.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 mb-1">
+                    <span class="material-icons-outlined">description</span>
+                    <span>Publikasi</span>
+                </a>
+                <a href="DashboardEvent.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 mb-1">
+                    <span class="material-icons-outlined">event</span>
+                    <span>Event</span>
+                </a>
+                
+                <div class="border-t border-slate-700 my-4"></div>
+                
+                <a href="DashboardProfile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 mb-1">
+                    <span class="material-icons-outlined">person</span>
+                    <span>Profil</span>
+                </a>
+                <a href="DashboardPengaturan.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 mb-1">
+                    <span class="material-icons-outlined">settings</span>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+
+            <div class="absolute bottom-0 w-64 p-4 border-t border-slate-700">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-bold">
+                        US
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm" id="sidebarUserName">Administrator</p>
+                        <p class="text-xs text-slate-400" id="sidebarUserRole">Administrator</p>
+                    </div>
+                    <button onclick="logout()" class="text-slate-400 hover:text-white">
+                        <span class="material-icons-outlined text-xl">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Detail Prestasi</h2>
+                        <p class="text-sm text-gray-600">Lihat dan kelola detail prestasi mahasiswa</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="goBack()" class="flex items-center gap-2 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">
+                            <span class="material-icons-outlined">arrow_back</span>
+                            <span>Kembali</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <div id="loadingContainer" class="flex items-center justify-center h-full">
+                    <div class="text-center">
+                        <span class="material-icons-outlined text-4xl text-gray-400 mb-2">hourglass_empty</span>
+                        <p class="text-gray-500">Memuat data...</p>
+                    </div>
+                </div>
+
+                <div id="detailContainer" class="hidden">
+                    <!-- Status Badge -->
+                    <div class="mb-6">
+                        <span id="statusBadge" class="inline-flex px-3 py-1 rounded-full text-sm font-semibold"></span>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Left Sidebar -->
+                        <div class="lg:col-span-1 space-y-4">
+                            <!-- Thumbnail -->
+                            <div class="bg-white rounded-lg shadow p-4">
+                                <img id="thumbnail" src="" alt="Thumbnail" class="w-full h-48 object-cover rounded-lg">
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="bg-white rounded-lg shadow p-4 space-y-2">
+                                <button id="postBtn" onclick="togglePost('post')" class="w-full flex items-center justify-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                                    <span class="material-icons-outlined">publish</span>
+                                    <span>Post</span>
+                                </button>
+                                <button id="unpostBtn" onclick="togglePost('unpost')" class="w-full flex items-center justify-center gap-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 hidden">
+                                    <span class="material-icons-outlined">unpublished</span>
+                                    <span>Unpost</span>
+                                </button>
+                                <button onclick="deleteItem()" class="w-full flex items-center justify-center gap-2 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                                    <span class="material-icons-outlined">delete</span>
+                                    <span>Hapus</span>
+                                </button>
+                                <button onclick="openEditModal()" class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                    <span class="material-icons-outlined">edit</span>
+                                    <span>Edit</span>
+                                </button>
+                            </div>
+
+                            <!-- Info Card -->
+                            <div class="bg-white rounded-lg shadow p-4">
+                                <h3 class="font-semibold text-gray-800 mb-4">Informasi</h3>
+                                <div class="space-y-3 text-sm">
+                                    <div>
+                                        <p class="text-gray-500">Kategori</p>
+                                        <p id="kategori" class="font-medium text-gray-800"></p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-500">Tingkat</p>
+                                        <p id="tingkat" class="font-medium text-gray-800"></p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-500">Status Posting</p>
+                                        <p id="statusPosting" class="font-medium text-gray-800"></p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-500">Tanggal Dibuat</p>
+                                        <p id="tanggalDibuat" class="font-medium text-gray-800"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Judul -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h1 id="judul" class="text-3xl font-bold text-gray-800"></h1>
+                            </div>
+
+                            <!-- Detail -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-4">Detail Prestasi</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Penyelenggara</label>
+                                        <p id="penyelenggara" class="text-gray-600"></p>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Mulai</label>
+                                            <p id="tanggalMulai" class="text-gray-600"></p>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Selesai</label>
+                                            <p id="tanggalSelesai" class="text-gray-600"></p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                                        <p id="deskripsi" class="text-gray-600 leading-relaxed"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sertifikat -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-4">Sertifikat</h3>
+                                <div id="sertifikatContainer" class="flex items-center justify-center p-8 border-2 border-dashed border-gray-300 rounded-lg">
+                                    <div class="text-center">
+                                        <span class="material-icons-outlined text-4xl text-gray-400 mb-2">description</span>
+                                        <p class="text-gray-500">Tidak ada sertifikat</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b">
+                <h3 class="text-xl font-bold">Edit Prestasi</h3>
+                <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            
+            <form id="editForm" class="p-6 space-y-4">
+                <input type="hidden" id="editId">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Judul Prestasi *</label>
+                    <input type="text" id="editJudul" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kategori *</label>
+                        <select id="editKategori" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih Kategori</option>
+                            <option value="akademik">Akademik</option>
+                            <option value="olahraga">Olahraga</option>
+                            <option value="seni">Seni</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tingkat *</label>
+                        <select id="editTingkat" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih Tingkat</option>
+                            <option value="internal">Internal</option>
+                            <option value="regional">Regional</option>
+                            <option value="nasional">Nasional</option>
+                            <option value="internasional">Internasional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Penyelenggara *</label>
+                    <input type="text" id="editPenyelenggara" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Mulai *</label>
+                        <input type="date" id="editTanggalMulai" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Selesai *</label>
+                        <input type="date" id="editTanggalSelesai" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Deskripsi</label>
+                    <textarea id="editDeskripsi" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">
+                        Simpan
+                    </button>
+                    <button type="button" onclick="closeEditModal()" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost/Magang/api';
+        let currentId = new URLSearchParams(window.location.search).get('id');
+        let currentData = null;
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (user.nama) {
+                document.getElementById('sidebarUserName').textContent = user.nama;
+                document.getElementById('sidebarUserRole').textContent = user.role === 'admin' ? 'Administrator' : 'Mahasiswa';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        function goBack() {
+            window.location.href = 'DashboardPrestasi.html';
+        }
+
+        async function loadDetail() {
+            if (!currentId) {
+                document.getElementById('loadingContainer').innerHTML = '<div class="text-center text-red-500"><p>ID Prestasi tidak ditemukan</p></div>';
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/prestasi/index.php`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentData = data.data.find(d => d.id == currentId);
+                    if (currentData) {
+                        displayDetail();
+                    } else {
+                        document.getElementById('loadingContainer').innerHTML = '<div class="text-center text-red-500"><p>Data tidak ditemukan</p></div>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loadingContainer').innerHTML = '<div class="text-center text-red-500"><p>Terjadi kesalahan saat memuat data</p></div>';
+            }
+        }
+
+        function displayDetail() {
+            document.getElementById('loadingContainer').classList.add('hidden');
+            document.getElementById('detailContainer').classList.remove('hidden');
+
+            // Status Badge
+            const statusBadge = document.getElementById('statusBadge');
+            if (currentData.status === 'posted') {
+                statusBadge.className = 'inline-flex px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-800';
+                statusBadge.textContent = 'Posted';
+                document.getElementById('postBtn').classList.add('hidden');
+                document.getElementById('unpostBtn').classList.remove('hidden');
+            } else {
+                statusBadge.className = 'inline-flex px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-800';
+                statusBadge.textContent = 'Draft';
+                document.getElementById('postBtn').classList.remove('hidden');
+                document.getElementById('unpostBtn').classList.add('hidden');
+            }
+
+            // Fill content
+            document.getElementById('judul').textContent = currentData.judul;
+            document.getElementById('thumbnail').src = currentData.thumbnail ? `http://localhost/Magang/${currentData.thumbnail}` : 'https://via.placeholder.com/400x300?text=No+Image';
+            document.getElementById('kategori').textContent = currentData.kategori || '-';
+            document.getElementById('tingkat').textContent = currentData.tingkat || '-';
+            document.getElementById('statusPosting').textContent = currentData.status === 'posted' ? 'Posted' : 'Draft';
+            document.getElementById('tanggalDibuat').textContent = new Date(currentData.created_at).toLocaleDateString('id-ID');
+            document.getElementById('penyelenggara').textContent = currentData.penyelenggara || '-';
+            document.getElementById('tanggalMulai').textContent = currentData.tanggal_mulai ? new Date(currentData.tanggal_mulai).toLocaleDateString('id-ID') : '-';
+            document.getElementById('tanggalSelesai').textContent = currentData.tanggal_selesai ? new Date(currentData.tanggal_selesai).toLocaleDateString('id-ID') : '-';
+            document.getElementById('deskripsi').textContent = currentData.deskripsi || '-';
+
+            // Sertifikat
+            if (currentData.sertifikat) {
+                document.getElementById('sertifikatContainer').innerHTML = `
+                    <a href="http://localhost/Magang/${currentData.sertifikat}" target="_blank" class="flex flex-col items-center gap-2 text-blue-600 hover:text-blue-800">
+                        <span class="material-icons-outlined text-5xl">picture_as_pdf</span>
+                        <span class="font-medium">Lihat Sertifikat</span>
+                    </a>
+                `;
+            }
+        }
+
+        async function togglePost(action) {
+            if (!confirm(`Apakah Anda yakin ingin ${action === 'post' ? 'posting' : 'unpost'} prestasi ini?`)) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const newStatus = action === 'post' ? 'posted' : 'draft';
+                
+                const response = await fetch(`${API_URL}/prestasi/update.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        id: currentId,
+                        status: newStatus
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentData.status = newStatus;
+                    displayDetail();
+                    console.log(`Prestasi berhasil di${action}!`);
+                } else {
+                    console.error(data.message || 'Gagal mengupdate status');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function deleteItem() {
+            if (!confirm('Apakah Anda yakin ingin menghapus prestasi ini? Tindakan ini tidak dapat dibatalkan.')) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/prestasi/delete.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ id: currentId })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('Prestasi berhasil dihapus');
+                    window.location.href = 'DashboardPrestasi.html';
+                } else {
+                    console.error(data.message || 'Gagal menghapus data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function openEditModal() {
+            document.getElementById('editId').value = currentData.id;
+            document.getElementById('editJudul').value = currentData.judul;
+            document.getElementById('editKategori').value = currentData.kategori;
+            document.getElementById('editTingkat').value = currentData.tingkat;
+            document.getElementById('editPenyelenggara').value = currentData.penyelenggara;
+            document.getElementById('editTanggalMulai').value = currentData.tanggal_mulai;
+            document.getElementById('editTanggalSelesai').value = currentData.tanggal_selesai;
+            document.getElementById('editDeskripsi').value = currentData.deskripsi || '';
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        document.getElementById('editForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/prestasi/update.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        id: document.getElementById('editId').value,
+                        judul: document.getElementById('editJudul').value,
+                        kategori: document.getElementById('editKategori').value,
+                        tingkat: document.getElementById('editTingkat').value,
+                        penyelenggara: document.getElementById('editPenyelenggara').value,
+                        tanggal_mulai: document.getElementById('editTanggalMulai').value,
+                        tanggal_selesai: document.getElementById('editTanggalSelesai').value,
+                        deskripsi: document.getElementById('editDeskripsi').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('Prestasi berhasil diupdate');
+                    closeEditModal();
+                    loadDetail();
+                } else {
+                    console.error(data.message || 'Gagal menyimpan data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        checkAuth();
+        loadDetail();
+    </script>
+</body>
+</html>
